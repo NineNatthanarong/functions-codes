@@ -318,7 +318,6 @@ export default function ExifStripperPage() {
             icon={<ShieldCheck className="w-6 h-6" strokeWidth={2.1} />}
             title={tt.title}
             subtitle={tt.subtitle}
-            kicker="EXIF"
             width="wide"
         >
             <AnimatePresence mode="wait">
@@ -334,9 +333,9 @@ export default function ExifStripperPage() {
                             role="button"
                             tabIndex={0}
                             aria-label={tt.uploadTitle}
-                            className={`cursor-pointer rounded-3xl border-2 border-dashed bg-white transition-all p-12 text-center group ${dragActive
-                                ? 'border-[var(--color-wine-600)] bg-[var(--color-wine-50)]/50'
-                                : 'border-[var(--color-wine-200)] hover:border-[var(--color-wine-400)] hover:bg-[var(--color-wine-50)]/50'
+                            className={`cursor-pointer rounded-3xl border-2 border-dashed bg-white transition-colors p-12 text-center group ${dragActive
+                                ? 'border-[var(--color-accent)] bg-[var(--color-surface-2)]/50'
+                                : 'border-[var(--color-line-strong)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-2)]/50'
                                 }`}
                             onClick={() => fileInputRef.current?.click()}
                             onKeyDown={(e) => {
@@ -366,15 +365,13 @@ export default function ExifStripperPage() {
                                 }}
                             />
                             <motion.div
-                                animate={{ y: [0, -4, 0] }}
-                                transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-                                className="w-16 h-16 bg-[var(--color-wine-100)] rounded-2xl flex items-center justify-center mb-4 mx-auto text-[var(--color-wine-700)] group-hover:bg-[var(--color-wine-700)] group-hover:text-[var(--color-cream)] transition-colors"
+                                className="w-16 h-16 bg-[var(--color-surface-3)] rounded-2xl flex items-center justify-center mb-4 mx-auto text-[var(--color-ink)] group-hover:bg-[var(--color-accent)] group-hover:text-white transition-colors"
                             >
                                 <Upload className="w-7 h-7" />
                             </motion.div>
-                            <h3 className="text-lg font-semibold text-[var(--color-wine-700)] mb-1.5">{tt.uploadTitle}</h3>
-                            <p className="text-[var(--color-smoke-600)] text-sm">{tt.uploadHint}</p>
-                            <p className="text-[var(--color-smoke-600)]/70 text-xs mt-1">{s.pasteHint}</p>
+                            <h3 className="text-lg font-sans font-semibold text-[var(--color-ink)] mb-1.5">{tt.uploadTitle}</h3>
+                            <p className="text-[var(--color-ink-3)] text-sm">{tt.uploadHint}</p>
+                            <p className="text-[var(--color-ink-3)]/70 text-xs mt-1">{s.pasteHint}</p>
                         </div>
                     </motion.div>
                 ) : (
@@ -386,27 +383,27 @@ export default function ExifStripperPage() {
                     >
                         <ToolCard>
                             <div className="flex items-center justify-between mb-4">
-                                <span className="inline-flex items-center gap-2 text-[11px] tracking-[0.22em] uppercase text-[var(--color-wine-600)] font-semibold">
+                                <span className="inline-flex items-center gap-2 text-[12px] text-[var(--color-ink-3)] font-semibold">
                                     <FileImage className="w-3.5 h-3.5" />
                                     {file?.name}
                                 </span>
-                                <button onClick={reset} aria-label={s.resetAria} title={s.resetAria} className="p-1.5 rounded-lg text-[var(--color-smoke-600)] hover:text-[var(--color-wine-700)] hover:bg-[var(--color-wine-50)]">
+                                <button onClick={reset} aria-label={s.resetAria} title={s.resetAria} className="p-1.5 rounded-lg text-[var(--color-ink-3)] hover:text-[var(--color-accent-deep)] hover:bg-[var(--color-surface-2)]">
                                     <RefreshCw className="w-3.5 h-3.5" />
                                 </button>
                             </div>
-                            <div className="relative aspect-square rounded-2xl overflow-hidden bg-[var(--color-wine-50)] border border-[var(--color-wine-100)]">
+                            <div className="relative aspect-square rounded-2xl overflow-hidden bg-[var(--color-surface-2)] border border-[var(--color-line)]">
                                 <Image src={imageUrl} alt={s.previewAlt} fill className="object-contain p-3" unoptimized />
                             </div>
                         </ToolCard>
 
                         <ToolCard>
-                            <div className={`mb-5 inline-flex items-center gap-2 px-3.5 py-2 rounded-full border text-[12.5px] font-semibold ${sensitive
-                                ? 'bg-[#fbe3e7] border-[#e6b3bd] text-[#a4364c]'
+                            <div className={`mb-5 inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border text-[12.5px] font-semibold ${sensitive
+                                ? 'bg-[var(--color-danger-soft)] border-[var(--color-danger-line)] text-[var(--color-danger)]'
                                 : inspectStatus === 'pending'
-                                    ? 'bg-[var(--color-wine-50)] border-[var(--color-wine-100)] text-[var(--color-smoke-600)]'
+                                    ? 'bg-[var(--color-surface-2)] border-[var(--color-line)] text-[var(--color-ink-3)]'
                                     : inspectStatus === 'inspected'
-                                        ? 'bg-[#dbe8d3] border-[#aac39e] text-[#3d6a4a]'
-                                        : 'bg-[#faf0dc] border-[#e3cd9e] text-[#8a6420]'
+                                        ? 'bg-[var(--color-success-soft)] border-[var(--color-success-line)] text-[var(--color-success)]'
+                                        : 'bg-[var(--color-warn-soft)] border-[var(--color-warn-line)] text-[var(--color-warn)]'
                                 }`}>
                                 {sensitive
                                     ? <ShieldAlert className="w-3.5 h-3.5" />
@@ -426,7 +423,7 @@ export default function ExifStripperPage() {
                                                 : s.cantInspect}
                             </div>
 
-                            <h3 className="text-base font-semibold text-[var(--color-wine-700)] mb-3">{tt.metadataTitle}</h3>
+                            <h3 className="text-base font-sans font-semibold text-[var(--color-ink)] mb-3">{tt.metadataTitle}</h3>
 
                             <div className="space-y-2 mb-6">
                                 <Row icon={<Ruler className="w-3.5 h-3.5" />} label={tt.dimensions} value={found?.dimensions} />
@@ -458,14 +455,14 @@ function Row({ icon, label, value, dangerous = false }: { icon: React.ReactNode;
     const has = !!value;
     return (
         <div className={`flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border ${has && dangerous
-            ? 'bg-[#fbe3e7] border-[#f0c8d0]'
-            : 'bg-[var(--color-wine-50)] border-[var(--color-wine-100)]'
+            ? 'bg-[var(--color-danger-soft)] border-[var(--color-danger-line)]'
+            : 'bg-[var(--color-surface-2)] border-[var(--color-line)]'
             }`}>
-            <div className="flex items-center gap-2.5 text-[var(--color-wine-700)] min-w-0">
+            <div className="flex items-center gap-2.5 text-[var(--color-ink)] min-w-0">
                 {icon}
                 <span className="text-[13px] font-medium">{label}</span>
             </div>
-            <span className={`text-[13px] font-mono truncate ${has ? (dangerous ? 'text-[#a4364c]' : 'text-[var(--color-wine-800)]') : 'text-[var(--color-smoke-600)]/60'}`}>
+            <span className={`text-[13px] font-mono truncate ${has ? (dangerous ? 'text-[var(--color-danger)]' : 'text-[var(--color-ink-2)]') : 'text-[var(--color-ink-3)]/60'}`}>
                 {value ?? '—'}
             </span>
         </div>

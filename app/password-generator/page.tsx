@@ -123,16 +123,15 @@ export default function PasswordGenerator() {
         }
     };
 
-    const strengthColor = strength <= 2 ? 'bg-[#a4364c]' : strength <= 4 ? 'bg-[#b87a3d]' : 'bg-[#3d6a4a]';
+    const strengthColor = strength <= 2 ? 'bg-[var(--color-danger)]' : strength <= 4 ? 'bg-[var(--color-warn)]' : 'bg-[var(--color-success)]';
     const strengthLabel = strength <= 2 ? tt.weak : strength <= 4 ? tt.medium : tt.strong;
-    const strengthText = strength <= 2 ? 'text-[#a4364c]' : strength <= 4 ? 'text-[#b87a3d]' : 'text-[#3d6a4a]';
+    const strengthText = strength <= 2 ? 'text-[var(--color-danger)]' : strength <= 4 ? 'text-[var(--color-warn)]' : 'text-[var(--color-success)]';
 
     return (
         <ToolShell
             icon={<Lock className="w-6 h-6" strokeWidth={2.1} />}
             title={tt.title}
             subtitle={tt.subtitle}
-            kicker={t.tools['password-generator'].title}
             width="narrow"
         >
             <ToolCard>
@@ -141,13 +140,13 @@ export default function PasswordGenerator() {
                     initial={{ opacity: 0.4, scale: 0.985 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.25 }}
-                    className="relative mb-6 p-5 rounded-2xl bg-[var(--color-wine-50)] border-[1.5px] border-[var(--color-wine-100)] flex items-center justify-between gap-4"
+                    className="relative mb-6 p-5 rounded-2xl bg-[var(--color-surface-2)] border-[1.5px] border-[var(--color-line)] flex items-center justify-between gap-4"
                 >
                     <button
                         type="button"
                         onClick={copy}
                         title={s.clickToCopy}
-                        className="font-mono text-xl sm:text-2xl text-[var(--color-wine-800)] break-all text-left cursor-pointer select-all"
+                        className="font-mono text-lg sm:text-2xl text-[var(--color-ink-2)] break-all text-left cursor-pointer select-all"
                     >
                         {password}
                     </button>
@@ -156,7 +155,7 @@ export default function PasswordGenerator() {
                             whileTap={{ scale: 0.9, rotate: 180 }}
                             transition={{ type: 'spring', stiffness: 300 }}
                             onClick={generatePassword}
-                            className="p-2.5 rounded-xl text-[var(--color-wine-700)] hover:bg-white transition-colors"
+                            className="p-2.5 rounded-xl text-[var(--color-ink)] hover:bg-white transition-colors"
                             title={`${tt.regenerate} (Enter)`}
                             aria-label={tt.regenerate}
                         >
@@ -165,19 +164,19 @@ export default function PasswordGenerator() {
                         <motion.button
                             whileTap={{ scale: 0.9 }}
                             onClick={copy}
-                            className="p-2.5 rounded-xl text-[var(--color-wine-700)] hover:bg-white transition-colors"
+                            className="p-2.5 rounded-xl text-[var(--color-ink)] hover:bg-white transition-colors"
                             title={tt.copy}
                             aria-label={tt.copy}
                         >
                             {copied
-                                ? <Check className="w-4 h-4 text-[#3d6a4a]" />
+                                ? <Check className="w-4 h-4 text-[var(--color-success)]" />
                                 : <Copy className="w-4 h-4" />}
                         </motion.button>
                     </div>
                 </motion.div>
 
                 <div className="mb-8 flex items-center gap-3">
-                    <div className="flex-1 h-2 bg-[var(--color-smoke-200)] rounded-full overflow-hidden">
+                    <div className="flex-1 h-2 bg-[var(--color-surface-2)] rounded-full overflow-hidden">
                         <motion.div
                             className={cn('h-full transition-colors', strengthColor)}
                             initial={{ width: 0 }}
@@ -185,7 +184,7 @@ export default function PasswordGenerator() {
                             transition={{ type: 'spring', stiffness: 220, damping: 26 }}
                         />
                     </div>
-                    <span className={cn('text-[12.5px] font-semibold tracking-wide', strengthText)}>
+                    <span className={cn('text-[12.5px] font-semibold', strengthText)}>
                         {strengthLabel}
                     </span>
                 </div>
@@ -195,7 +194,7 @@ export default function PasswordGenerator() {
                         <div className="flex items-center justify-between mb-3">
                             <label
                                 htmlFor="pw-length"
-                                className="text-[12.5px] font-semibold tracking-wide text-[var(--color-wine-700)]"
+                                className="text-[12.5px] font-semibold text-[var(--color-ink)]"
                             >
                                 {tt.length}
                             </label>
@@ -211,7 +210,7 @@ export default function PasswordGenerator() {
                                 }}
                                 onBlur={() => setLength((v) => Math.min(64, Math.max(4, v)))}
                                 aria-label={tt.length}
-                                className="w-16 font-mono font-bold text-[var(--color-wine-700)] text-lg text-right bg-transparent border-b-[1.5px] border-[var(--color-wine-100)] focus:border-[var(--color-wine-400)] outline-none"
+                                className="w-16 tabular-nums font-semibold text-[var(--color-ink)] text-lg text-right bg-transparent border-b-[1.5px] border-[var(--color-line)] focus:border-[var(--color-accent)] outline-none"
                             />
                         </div>
                         <input
@@ -221,7 +220,7 @@ export default function PasswordGenerator() {
                             max={64}
                             value={Math.min(64, Math.max(4, length))}
                             onChange={(e) => setLength(parseInt(e.target.value))}
-                            className="w-full h-2 bg-[var(--color-smoke-200)] rounded-full appearance-none cursor-pointer accent-[var(--color-wine-700)]"
+                            className="w-full h-2 bg-[var(--color-surface-2)] rounded-full appearance-none cursor-pointer accent-[var(--color-accent)]"
                         />
                     </div>
 
@@ -236,15 +235,14 @@ export default function PasswordGenerator() {
                             return (
                                 <motion.label
                                     key={key}
-                                    whileHover={{ y: -1 }}
                                     className={cn(
-                                        'flex items-center justify-between p-4 rounded-2xl cursor-pointer transition-all border-[1.5px]',
+                                        'flex items-center justify-between p-4 rounded-2xl cursor-pointer transition-colors border-[1.5px]',
                                         checked
-                                            ? 'bg-[var(--color-wine-50)] border-[var(--color-wine-300)]'
-                                            : 'bg-white border-[var(--color-wine-100)] hover:border-[var(--color-wine-200)]'
+                                            ? 'bg-[var(--color-surface-2)] border-[var(--color-ink-4)]'
+                                            : 'bg-white border-[var(--color-line)] hover:border-[var(--color-line-strong)]'
                                     )}
                                 >
-                                    <span className="text-[14px] font-medium text-[var(--color-wine-700)]">{label}</span>
+                                    <span className="text-[14px] font-medium text-[var(--color-ink)]">{label}</span>
                                     <input
                                         type="checkbox"
                                         checked={checked}
@@ -256,34 +254,33 @@ export default function PasswordGenerator() {
                                                 return next;
                                             })
                                         }
-                                        className="w-5 h-5 accent-[var(--color-wine-700)] rounded"
+                                        className="w-5 h-5 accent-[var(--color-accent)] rounded"
                                     />
                                 </motion.label>
                             );
                         })}
                         <motion.label
-                            whileHover={{ y: -1 }}
                             className={cn(
-                                'sm:col-span-2 flex items-center justify-between p-4 rounded-2xl cursor-pointer transition-all border-[1.5px]',
+                                'sm:col-span-2 flex items-center justify-between p-4 rounded-2xl cursor-pointer transition-colors border-[1.5px]',
                                 excludeAmbiguous
-                                    ? 'bg-[var(--color-wine-50)] border-[var(--color-wine-300)]'
-                                    : 'bg-white border-[var(--color-wine-100)] hover:border-[var(--color-wine-200)]'
+                                    ? 'bg-[var(--color-surface-2)] border-[var(--color-ink-4)]'
+                                    : 'bg-white border-[var(--color-line)] hover:border-[var(--color-line-strong)]'
                             )}
                         >
-                            <span className="text-[14px] font-medium text-[var(--color-wine-700)]">{s.excludeAmbiguous}</span>
+                            <span className="text-[14px] font-medium text-[var(--color-ink)]">{s.excludeAmbiguous}</span>
                             <input
                                 type="checkbox"
                                 checked={excludeAmbiguous}
                                 onChange={(e) => setExcludeAmbiguous(e.target.checked)}
-                                className="w-5 h-5 accent-[var(--color-wine-700)] rounded"
+                                className="w-5 h-5 accent-[var(--color-accent)] rounded"
                             />
                         </motion.label>
                     </div>
                 </div>
             </ToolCard>
 
-            <div className="mt-6 flex items-center gap-2 px-4 py-3 rounded-2xl bg-[var(--color-wine-50)] border border-[var(--color-wine-100)] text-[12.5px] text-[var(--color-smoke-600)]">
-                <ShieldCheck className="w-3.5 h-3.5 text-[var(--color-wine-600)] shrink-0" />
+            <div className="mt-6 flex items-center gap-2 px-4 py-3 rounded-2xl bg-[var(--color-surface-2)] border border-[var(--color-line)] text-[12.5px] text-[var(--color-ink-3)]">
+                <ShieldCheck className="w-3.5 h-3.5 text-[var(--color-ink-3)] shrink-0" />
                 <span>
                     {t.home.privacyBody}
                 </span>

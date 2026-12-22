@@ -29,7 +29,6 @@ const EASE = [0.25, 1, 0.5, 1] as const;
 
 const STRINGS = {
     th: {
-        kicker: 'URL Toolkit',
         title: 'เครื่องมือ URL',
         subtitle:
             'เข้ารหัส-ถอดรหัส URL และแกะโครงสร้างลิงก์ยาว ๆ ให้อ่านง่าย แก้พารามิเตอร์แล้วประกอบกลับได้ทันที ทำงานในเบราว์เซอร์ทั้งหมด ไม่ส่งข้อมูลไปไหน',
@@ -72,7 +71,6 @@ const STRINGS = {
         copyUrl: 'คัดลอก URL',
     },
     en: {
-        kicker: 'URL Toolkit',
         title: 'URL Tools',
         subtitle:
             'Encode and decode URLs, then dissect long links into a readable breakdown. Edit query params and rebuild the URL instantly. Everything runs in your browser — nothing is uploaded.',
@@ -274,7 +272,6 @@ export default function UrlTools() {
             icon={<Link2 className="w-6 h-6" strokeWidth={2.1} />}
             title={s.title}
             subtitle={s.subtitle}
-            kicker={s.kicker}
             width="wide"
             actions={
                 <SegmentedControl<Tab>
@@ -359,7 +356,7 @@ export default function UrlTools() {
                                 />
                                 <div className="mt-2 flex items-center justify-between gap-3">
                                     {decodeFailed ? (
-                                        <span className="inline-flex items-start gap-1.5 text-[12px] text-[#d62828] leading-[1.4]">
+                                        <span className="inline-flex items-start gap-1.5 text-[12px] text-[var(--color-danger)] leading-[1.4]">
                                             <AlertCircle className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" />
                                             {s.decodeError}
                                         </span>
@@ -406,7 +403,7 @@ export default function UrlTools() {
                                 initial={{ opacity: 0, y: -4 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.3, ease: EASE }}
-                                className="mt-3 inline-flex items-start gap-1.5 text-[12.5px] text-[#d62828] leading-[1.5]"
+                                className="mt-3 inline-flex items-start gap-1.5 text-[12.5px] text-[var(--color-danger)] leading-[1.5]"
                             >
                                 <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0" />
                                 {s.urlError}
@@ -424,7 +421,7 @@ export default function UrlTools() {
                     {parsed && (
                         <>
                             <ToolCard>
-                                <p className="kicker text-[var(--color-ink-3)] mb-5">{s.breakdown}</p>
+                                <p className="text-[13px] font-medium text-[var(--color-ink-3)] mb-5">{s.breakdown}</p>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                                     <PartCell label={s.protocol} value={parsed.protocol.replace(/:$/, '')} />
                                     <PartCell label={s.host} value={parsed.hostname} />
@@ -436,7 +433,7 @@ export default function UrlTools() {
 
                             <ToolCard>
                                 <div className="flex items-center justify-between mb-5">
-                                    <p className="kicker text-[var(--color-ink-3)]">{s.paramsTitle}</p>
+                                    <p className="text-[13px] font-medium text-[var(--color-ink-3)]">{s.paramsTitle}</p>
                                     <SecondaryButton onClick={addParam}>
                                         <Plus className="w-3.5 h-3.5" />
                                         {s.addParam}
@@ -469,7 +466,7 @@ export default function UrlTools() {
                                                 <button
                                                     onClick={() => removeParam(p.id)}
                                                     aria-label={s.removeParam}
-                                                    className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-[var(--color-ink-3)] hover:text-[#d62828] hover:bg-[#fde5e5] transition-colors duration-200"
+                                                    className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-[var(--color-ink-3)] hover:text-[var(--color-danger)] hover:bg-[var(--color-danger-soft)] transition-colors duration-200"
                                                 >
                                                     <X className="w-4 h-4" strokeWidth={2.2} />
                                                 </button>
@@ -502,7 +499,7 @@ export default function UrlTools() {
 function PartCell({ label, value }: { label: string; value: string }) {
     return (
         <div className="rounded-xl border border-[var(--color-line)] bg-white px-4 py-3">
-            <div className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--color-ink-3)] mb-1.5">
+            <div className="text-[12px] text-[var(--color-ink-3)] mb-1.5">
                 {label}
             </div>
             <div className="font-mono text-[13px] text-[var(--color-ink-2)] break-all leading-[1.5]">

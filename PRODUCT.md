@@ -10,17 +10,13 @@ Students, teachers, and office workers in Thailand first, English second. They o
 
 ## Product Purpose
 
-functions.codes is a private tower of client-side tools. The job on any screen is to find the right room fast and finish the work in the browser. Success is: the file never left the device, the UI did not get in the way, and the person would open the same room again tomorrow.
-
-The homepage is the lobby — atmosphere and wayfinding. Each tool page is a lit office: calm, dense enough to work, nothing theatrical blocking the task.
+functions.codes is a set of small client-side tools. The job on any screen is to find the right tool fast and finish the work in the browser. Success is: the file never left the device, the UI did not get in the way, and the person would open the same tool again tomorrow.
 
 ## Brand Personality
 
-Composed, private, pixel-architectural.
+Handy, exact, a little deadpan.
 
-Voice is dry hospitality: a concierge who does not make jokes, does not upsell, and does not panic. Thai is native, not translated-after. English is plain. No mascot. No hype. Pixel is the building; words stay human-sized and sharp.
-
-Emotional goal: the relief of a quiet high-rise after hours — lights on, city outside, documents that stay in the building.
+Thai is native, not translated after. The voice is a helpful person who does not sell anything: "เครื่องมืออะไรไม่รู้ หาๆเอานะครับ". English is plain. No mascot, no hype.
 
 ## Anti-references
 
@@ -34,12 +30,12 @@ Emotional goal: the relief of a quiet high-rise after hours — lights on, city 
 
 ## Design Principles
 
-1. **Files never leave the building.** Privacy is architecture, not a badge farm. The metaphor should make the policy obvious.
-2. **The lobby is theatrical; the office is quiet.** Spectacle lives on the homepage. Inside a tool, chrome gets out of the way of the file.
-3. **One gimmick, skippable.** The elevator is the signature. It must never block reaching a tool. Reduced motion skips the ride.
-4. **Motion describes space.** Doors, floors, lamps — not decoration. 150–250ms on product chrome; the ride may take a beat longer because it is the gimmick.
-5. **Thai-first hospitality.** Warm, dry, never cute. Contrast, 44px targets, and reduced-motion alternatives are part of the building code.
+1. **Files never leave the device.** Say it plainly, once, where it matters.
+2. **Tools first.** Search and the tool list are visible on the first screen.
+3. **One bright thing.** The home mat carries the colour. Tool pages are quiet.
+4. **Motion only for feedback.** No loops, no choreography.
+5. **Thai first.** Type, line height and copy are chosen for Thai, then checked in English.
 
 ## Accessibility & Inclusion
 
-WCAG 2.2 AA as the floor. Body and placeholder text ≥ 4.5:1. Focus visible, not a color-only change. Touch targets ≥ 44px on mobile. `prefers-reduced-motion` is mandatory: elevator becomes an instant floor change; skyline holds still; no door choreography. Thai and English must both wrap without overflow at mobile widths. No sound unless the user opts in (default: silent).
+WCAG 2.2 AA as the floor. Body and placeholder text ≥ 4.5:1. Focus visible, not a color-only change. Touch targets ≥ 44px on mobile. `prefers-reduced-motion` is respected. Thai and English must both wrap without overflow at mobile widths. No sound unless the user opts in (default: silent).

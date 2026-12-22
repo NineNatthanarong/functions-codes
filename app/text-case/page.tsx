@@ -22,7 +22,6 @@ const EASE = [0.25, 1, 0.5, 1] as const;
 
 const STRINGS = {
     th: {
-        kicker: 'Text Utility',
         title: 'แปลงตัวพิมพ์ข้อความ',
         subtitle:
             'แปลงข้อความเป็น UPPERCASE, camelCase, snake_case และอีกหลายรูปแบบพร้อมกัน — ผลลัพธ์อัปเดตทันทีที่พิมพ์ รองรับการสลับระหว่างรูปแบบตัวแปรของโปรแกรมเมอร์ ทุกอย่างทำงานในเบราว์เซอร์ ไม่ส่งข้อมูลไปไหน',
@@ -56,7 +55,6 @@ const STRINGS = {
         },
     },
     en: {
-        kicker: 'Text Utility',
         title: 'Text Case Converter',
         subtitle:
             'Convert text to UPPERCASE, camelCase, snake_case and more — all at once, live as you type. Understands existing camel / snake / kebab input, so renaming variables between conventions just works. Everything runs in your browser.',
@@ -215,7 +213,6 @@ export default function TextCasePage() {
             icon={<CaseSensitive className="w-6 h-6" strokeWidth={2.1} />}
             title={s.title}
             subtitle={s.subtitle}
-            kicker={s.kicker}
             width="xwide"
         >
             {/* input */}
@@ -241,7 +238,7 @@ export default function TextCasePage() {
                     spellCheck={false}
                     className="font-mono !text-[13.5px] leading-[1.6] min-h-[132px]"
                 />
-                <div className="mt-3 flex items-center gap-4 text-[12px] text-[var(--color-ink-3)] font-mono">
+                <div className="mt-3 flex items-center gap-4 text-[12px] text-[var(--color-ink-3)] tabular-nums">
                     <span>
                         {charCount.toLocaleString()} {s.chars}
                     </span>
@@ -255,7 +252,7 @@ export default function TextCasePage() {
             {/* results */}
             <div className="flex items-center gap-2.5 mb-5">
                 <Type className="w-3.5 h-3.5 text-[var(--color-ink-3)]" strokeWidth={2.2} />
-                <span className="kicker text-[var(--color-ink-3)]">{s.resultsLabel}</span>
+                <span className="text-[13px] font-medium text-[var(--color-ink-3)]">{s.resultsLabel}</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -272,10 +269,10 @@ export default function TextCasePage() {
                         >
                             <div className="flex items-start justify-between gap-2 mb-3">
                                 <div className="min-w-0">
-                                    <span className="block font-mono text-[13px] font-semibold tracking-[-0.01em] text-[var(--color-ink-2)]">
+                                    <span className="block font-mono text-[13px] font-semibold text-[var(--color-ink-2)]">
                                         {c.name}
                                     </span>
-                                    <span className="block mt-0.5 text-[11.5px] text-[var(--color-ink-3)]">
+                                    <span className="block mt-0.5 text-[12px] text-[var(--color-ink-3)]">
                                         {s.caseDesc[c.id]}
                                     </span>
                                 </div>

@@ -56,7 +56,7 @@ export default function QRGenerator() {
     const [options, setOptions] = useState({
         width: 1024,
         margin: 2,
-        color: { dark: '#14213d', light: '#ffffff' },
+        color: { dark: '#121a16', light: '#ffffff' },
         errorCorrectionLevel: 'M' as 'L' | 'M' | 'Q' | 'H',
     });
 
@@ -162,7 +162,6 @@ export default function QRGenerator() {
             icon={<QrCode className="w-6 h-6" strokeWidth={2.1} />}
             title={tt.title}
             subtitle={tt.subtitle}
-            kicker="QR"
             width="xwide"
         >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -173,8 +172,8 @@ export default function QRGenerator() {
                                 value={activeTab}
                                 onChange={setActiveTab}
                                 options={[
-                                    { value: 'url', label: `🔗  ${tt.tabUrl}` },
-                                    { value: 'text', label: `✏️  ${tt.tabText}` },
+                                    { value: 'url', label: ` ${tt.tabUrl}` },
+                                    { value: 'text', label: ` ${tt.tabText}` },
                                 ]}
                             />
                         </div>
@@ -210,7 +209,7 @@ export default function QRGenerator() {
                             </div>
 
                             {lowContrast && (
-                                <p className="flex items-center gap-1.5 text-[12.5px] font-medium text-[var(--color-accent-deep)]" role="alert">
+                                <p className="flex items-center gap-1.5 text-[12.5px] font-medium text-[var(--color-warn)]" role="alert">
                                     <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0" strokeWidth={2.1} />
                                     {s.contrastWarning}
                                 </p>
@@ -270,7 +269,7 @@ export default function QRGenerator() {
                                 transition={{ type: 'spring', stiffness: 220, damping: 18 }}
                                 className="w-full space-y-6"
                             >
-                                <div className="bg-white p-6 rounded-2xl border-[1.5px] border-[var(--color-wine-100)] inline-block">
+                                <div className="bg-white p-6 rounded-2xl border-[1.5px] border-[var(--color-line)] inline-block">
                                     <Image src={qrCodeUrl} alt="QR Code" width={300} height={300} className="w-full max-w-[240px] h-auto" unoptimized />
                                 </div>
                                 <div className="space-y-3">
@@ -285,16 +284,14 @@ export default function QRGenerator() {
                                 </div>
                             </motion.div>
                         ) : (
-                            <div className="text-[var(--color-smoke-600)]">
+                            <div className="text-[var(--color-ink-3)]">
                                 <motion.div
-                                    animate={{ y: [0, -6, 0] }}
-                                    transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
-                                    className="w-20 h-20 bg-[var(--color-wine-50)] rounded-2xl flex items-center justify-center mx-auto mb-4 border border-[var(--color-wine-100)]"
+                                    className="w-20 h-20 bg-[var(--color-surface-2)] rounded-2xl flex items-center justify-center mx-auto mb-4 border border-[var(--color-line)]"
                                 >
-                                    <QrCode className="w-9 h-9 text-[var(--color-wine-300)]" />
+                                    <QrCode className="w-9 h-9 text-[var(--color-ink-4)]" />
                                 </motion.div>
-                                <p className="text-base font-semibold text-[var(--color-wine-700)] mb-1">{tt.emptyTitle}</p>
-                                <p className="text-sm text-[var(--color-smoke-600)]">{genError ? s.tooLong : tt.emptyHint}</p>
+                                <p className="text-base font-semibold text-[var(--color-ink)] mb-1">{tt.emptyTitle}</p>
+                                <p className="text-sm text-[var(--color-ink-3)]">{genError ? s.tooLong : tt.emptyHint}</p>
                                 {!genError && !trimmed && (
                                     <SecondaryButton
                                         onClick={() => {
@@ -326,9 +323,9 @@ function ColorField({ label, value, onChange }: { label: string; value: string; 
                     value={value}
                     onChange={(e) => onChange(e.target.value)}
                     aria-label={label}
-                    className="w-12 h-12 rounded-2xl cursor-pointer border-[1.5px] border-[var(--color-wine-100)] p-1 bg-white"
+                    className="w-12 h-12 rounded-2xl cursor-pointer border-[1.5px] border-[var(--color-line)] p-1 bg-white"
                 />
-                <span className="text-[12.5px] text-[var(--color-smoke-600)] uppercase font-mono">{value}</span>
+                <span className="text-[12.5px] text-[var(--color-ink-3)] uppercase font-mono">{value}</span>
             </div>
         </div>
     );

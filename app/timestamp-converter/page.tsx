@@ -18,7 +18,6 @@ const EASE = [0.25, 1, 0.5, 1] as const;
 
 const STRINGS = {
     th: {
-        kicker: 'UNIX TIME',
         title: 'แปลง Unix Timestamp',
         subtitle:
             'เจอ timestamp ใน log หรือฐานข้อมูลแล้วอ่านไม่ออก? วางตรงนี้ได้เลย — แปลงเป็นเวลาท้องถิ่น UTC และวันที่ไทยแบบ พ.ศ. หรือจะแปลงวันที่กลับเป็น timestamp ก็ได้ ทุกอย่างทำงานในเบราว์เซอร์ ไม่ส่งข้อมูลไปไหน',
@@ -58,7 +57,6 @@ const STRINGS = {
         copyFailed: 'คัดลอกไม่สำเร็จ ลองอีกครั้งนะ',
     },
     en: {
-        kicker: 'UNIX TIME',
         title: 'Unix Timestamp Converter',
         subtitle:
             'Found a cryptic timestamp in your logs or database? Paste it here — get local time, UTC, and Thai Buddhist Era dates instantly, or convert a date back into a timestamp. Everything runs in your browser; nothing leaves your device.',
@@ -163,7 +161,7 @@ function toDatetimeLocalValue(d: Date): string {
 
 function CardHeading({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
     return (
-        <h2 className="flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.01em] text-[var(--color-ink-2)]">
+        <h2 className="flex items-center gap-2.5 text-[15px] font-sans font-semibold text-[var(--color-ink-2)]">
             <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[var(--color-accent-soft)] text-[var(--color-accent-deep)] flex-shrink-0">
                 {icon}
             </span>
@@ -186,7 +184,7 @@ function ResultRow({
     return (
         <div className="flex items-center justify-between gap-3 py-3.5">
             <div className="min-w-0 flex-1">
-                <div className="text-[10.5px] font-mono uppercase tracking-[0.14em] text-[var(--color-ink-3)] mb-1">
+                <div className="text-[12px] text-[var(--color-ink-3)] mb-1">
                     {label}
                 </div>
                 <div className="font-mono text-[13.5px] leading-[1.5] text-[var(--color-ink-2)] break-all">{value}</div>
@@ -219,7 +217,7 @@ function NowBlock({
             aria-label={ariaLabel}
             className="group flex flex-col items-start gap-2 p-5 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)] hover:border-[var(--color-accent)] text-left transition-colors duration-300"
         >
-            <span className="text-[10.5px] font-mono uppercase tracking-[0.14em] text-[var(--color-ink-3)]">{label}</span>
+            <span className="text-[12px] text-[var(--color-ink-3)]">{label}</span>
             <span className="flex items-center gap-3 w-full">
                 <span className="font-mono text-[22px] sm:text-[26px] font-semibold text-[var(--color-ink-2)] tabular-nums break-all">
                     {value}
@@ -324,7 +322,6 @@ export default function TimestampConverter() {
             icon={<Clock className="w-6 h-6" strokeWidth={2.1} />}
             title={s.title}
             subtitle={s.subtitle}
-            kicker={s.kicker}
             width="wide"
         >
             {/* block 1 — live now */}
@@ -401,7 +398,7 @@ export default function TimestampConverter() {
                             )}
                         </div>
 
-                        {tsError && <p className="mt-3 text-[12.5px] font-medium text-[#d62828]">{tsError}</p>}
+                        {tsError && <p className="mt-3 text-[12.5px] font-medium text-[var(--color-danger)]">{tsError}</p>}
 
                         <div className="mt-5 border-t border-[var(--color-line)]">
                             {tsRows ? (

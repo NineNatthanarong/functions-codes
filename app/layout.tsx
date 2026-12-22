@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, IBM_Plex_Sans_Thai, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Pridi, Sarabun } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -13,16 +13,16 @@ const SITE_URL = 'https://functions.codes';
 const SITE_NAME = 'functions.codes';
 
 // Self-hosted at build time — no runtime requests to Google
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800', '900'],
-  variable: '--font-inter',
+const sarabun = Sarabun({
+  subsets: ['thai', 'latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-sarabun',
   display: 'swap',
 });
-const plexThai = IBM_Plex_Sans_Thai({
+const pridi = Pridi({
   subsets: ['thai', 'latin'],
-  weight: ['200', '300', '400', '500', '600', '700'],
-  variable: '--font-plex-thai',
+  weight: ['500'],
+  variable: '--font-pridi',
   display: 'swap',
 });
 const jetbrainsMono = JetBrains_Mono({
@@ -36,10 +36,7 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#eef1f5' },
-    { media: '(prefers-color-scheme: dark)', color: '#0c1222' },
-  ],
+  themeColor: '#f7f8f7',
 };
 
 export const metadata: Metadata = {
@@ -131,7 +128,7 @@ export default function RootLayout({
   const orgSchema = generateOrganizationSchema();
 
   return (
-    <html lang="th" suppressHydrationWarning className={`${inter.variable} ${plexThai.variable} ${jetbrainsMono.variable}`}>
+    <html lang="th" suppressHydrationWarning className={`${sarabun.variable} ${pridi.variable} ${jetbrainsMono.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -148,13 +145,13 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className="antialiased min-h-screen flex flex-col bg-[var(--color-base)] text-[var(--color-ink)] thai-tight"
+        className="min-h-screen flex flex-col"
       >
         <LanguageProvider>
           <MotionProvider>
           <Navbar />
           <CommandPalette />
-          <main className="flex-grow pt-16">
+          <main className="flex-grow">
             {children}
           </main>
           <Footer />
@@ -164,10 +161,7 @@ export default function RootLayout({
             toastOptions={{
               style: {
                 fontFamily: 'var(--font-sans)',
-                background: '#0c1222',
-                color: '#f4f6fa',
-                border: '2px solid #fca311',
-                borderRadius: '0px',
+                borderRadius: '8px',
               },
             }}
           />

@@ -218,7 +218,6 @@ export default function BackgroundRemover() {
             icon={<Scissors className="w-6 h-6" strokeWidth={2.1} />}
             title={tt.title}
             subtitle={tt.subtitle}
-            kicker={t.tools['bgrm'].title}
             width="xwide"
         >
             <AnimatePresence mode="wait">
@@ -235,10 +234,10 @@ export default function BackgroundRemover() {
                             tabIndex={0}
                             aria-label={tt.uploadTitle}
                             className={cn(
-                                'relative group cursor-pointer rounded-3xl border-2 border-dashed p-12 text-center transition-all duration-300',
+                                'relative group cursor-pointer rounded-3xl border-2 border-dashed p-12 text-center transition-colors duration-300',
                                 dragActive
-                                    ? 'border-[var(--color-wine-600)] bg-[var(--color-wine-50)]'
-                                    : 'border-[var(--color-wine-200)] bg-white hover:border-[var(--color-wine-400)] hover:bg-[var(--color-wine-50)]/60'
+                                    ? 'border-[var(--color-accent)] bg-[var(--color-surface-2)]'
+                                    : 'border-[var(--color-line-strong)] bg-white hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-2)]/60'
                             )}
                             onDrop={handleDrop}
                             onDragOver={handleDragOver}
@@ -253,21 +252,19 @@ export default function BackgroundRemover() {
                         >
                             <div className="flex flex-col items-center gap-5">
                                 <motion.div
-                                    animate={{ y: dragActive ? -3 : [0, -4, 0] }}
-                                    transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
                                     className={cn(
                                         'p-5 rounded-2xl transition-colors duration-300',
                                         dragActive
-                                            ? 'bg-[var(--color-wine-700)] text-[var(--color-cream)]'
-                                            : 'bg-[var(--color-wine-100)] text-[var(--color-wine-700)] group-hover:bg-[var(--color-wine-700)] group-hover:text-[var(--color-cream)]'
+                                            ? 'bg-[var(--color-accent)] text-white'
+                                            : 'bg-[var(--color-surface-3)] text-[var(--color-ink)] group-hover:bg-[var(--color-accent)] group-hover:text-white'
                                     )}
                                 >
                                     <Upload className="w-8 h-8" strokeWidth={1.6} />
                                 </motion.div>
                                 <div>
-                                    <p className="text-xl font-semibold text-[var(--color-wine-700)] mb-1.5">{tt.uploadTitle}</p>
-                                    <p className="text-[var(--color-smoke-600)] text-sm">{tt.uploadHint}</p>
-                                    <p className="text-[var(--color-smoke-600)] text-xs mt-1">{s.pasteHint}</p>
+                                    <p className="text-xl font-semibold text-[var(--color-ink)] mb-1.5">{tt.uploadTitle}</p>
+                                    <p className="text-[var(--color-ink-3)] text-sm">{tt.uploadHint}</p>
+                                    <p className="text-[var(--color-ink-3)] text-xs mt-1">{s.pasteHint}</p>
                                 </div>
                             </div>
                             <input ref={fileInputRef} type="file" accept="image/*" onChange={(e) => handleFiles(e.target.files)} className="hidden" />
@@ -282,29 +279,29 @@ export default function BackgroundRemover() {
                     >
                         <ToolCard>
                             <div className="flex items-center justify-between mb-5">
-                                <h2 className="text-base font-semibold text-[var(--color-wine-700)]">{tt.original}</h2>
+                                <h2 className="text-base font-sans font-semibold text-[var(--color-ink)]">{tt.original}</h2>
                                 <button
                                     onClick={reset}
                                     aria-label={t.common.reset}
                                     title={t.common.reset}
-                                    className="p-2 text-[var(--color-smoke-600)] hover:text-[var(--color-wine-700)] hover:bg-[var(--color-wine-50)] rounded-xl transition-colors"
+                                    className="p-2 text-[var(--color-ink-3)] hover:text-[var(--color-accent-deep)] hover:bg-[var(--color-surface-2)] rounded-xl transition-colors"
                                 >
                                     <RefreshCw className="w-4 h-4" />
                                 </button>
                             </div>
 
-                            <div className="relative aspect-square bg-[var(--color-wine-50)] rounded-2xl overflow-hidden mb-5 border border-[var(--color-wine-100)]">
+                            <div className="relative aspect-square bg-[var(--color-surface-2)] rounded-2xl overflow-hidden mb-5 border border-[var(--color-line)]">
                                 <Image src={originalImage} alt="Original" fill className="object-contain p-3" unoptimized />
                             </div>
 
-                            <div className="flex items-center justify-between gap-4 p-4 bg-[var(--color-wine-50)] rounded-2xl mb-2 border border-[var(--color-wine-100)]">
+                            <div className="flex items-center justify-between gap-4 p-4 bg-[var(--color-surface-2)] rounded-2xl mb-2 border border-[var(--color-line)]">
                                 <div className="flex items-center gap-3">
-                                    <div className={cn('p-2 rounded-xl', useAdvanced ? 'bg-[var(--color-wine-700)] text-[var(--color-cream)]' : 'bg-white text-[var(--color-wine-700)] border border-[var(--color-wine-200)]')}>
+                                    <div className={cn('p-2 rounded-xl', useAdvanced ? 'bg-[var(--color-accent)] text-white' : 'bg-white text-[var(--color-ink)] border border-[var(--color-line-strong)]')}>
                                         <Sparkles className="w-4 h-4" />
                                     </div>
                                     <div className="text-sm">
-                                        <p className="font-semibold text-[var(--color-wine-700)]">{tt.aiTitle}</p>
-                                        <p className="text-[var(--color-smoke-600)] text-[12px]">{tt.aiHint}</p>
+                                        <p className="font-semibold text-[var(--color-ink)]">{tt.aiTitle}</p>
+                                        <p className="text-[var(--color-ink-3)] text-[12px]">{tt.aiHint}</p>
                                     </div>
                                 </div>
                                 <label className="relative inline-flex items-center cursor-pointer">
@@ -316,11 +313,11 @@ export default function BackgroundRemover() {
                                         onChange={(e) => { setUseAdvanced(e.target.checked); setProcessedImage(null); }}
                                         className="sr-only peer"
                                     />
-                                    <div className="w-11 h-6 bg-[var(--color-wine-200)] peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-[var(--color-wine-100)] rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[var(--color-wine-700)]"></div>
+                                    <div className="w-11 h-6 bg-[var(--color-line-strong)] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[var(--color-accent)]"></div>
                                 </label>
                             </div>
 
-                            <p className="text-[12px] text-[var(--color-smoke-600)] mb-5 px-1">
+                            <p className="text-[12px] text-[var(--color-ink-3)] mb-5 px-1">
                                 {useAdvanced ? s.aiNote : s.basicNote}
                             </p>
 
@@ -342,19 +339,19 @@ export default function BackgroundRemover() {
 
                         <ToolCard>
                             <div className="flex items-center justify-between mb-5">
-                                <h2 className="text-base font-semibold text-[var(--color-wine-700)]">{tt.result}</h2>
+                                <h2 className="text-base font-sans font-semibold text-[var(--color-ink)]">{tt.result}</h2>
                                 <button
                                     onClick={copyImage}
                                     disabled={!processedImage}
                                     aria-label={t.common.copy}
                                     title={t.common.copy}
-                                    className="p-2 text-[var(--color-smoke-600)] hover:text-[var(--color-wine-700)] hover:bg-[var(--color-wine-50)] rounded-xl transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                                    className="p-2 text-[var(--color-ink-3)] hover:text-[var(--color-accent-deep)] hover:bg-[var(--color-surface-2)] rounded-xl transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                                 >
                                     <Copy className="w-4 h-4" />
                                 </button>
                             </div>
 
-                            <div className="relative aspect-square rounded-2xl overflow-hidden mb-5 border border-[var(--color-wine-100)]">
+                            <div className="relative aspect-square rounded-2xl overflow-hidden mb-5 border border-[var(--color-line)]">
                                 <div className="absolute inset-0 opacity-15" style={{
                                     backgroundImage: `url("data:image/svg+xml,%3csvg width='20' height='20' xmlns='http://www.w3.org/2000/svg'%3e%3cg fill='%23552834' fill-opacity='1'%3e%3crect width='10' height='10'/%3e%3crect x='10' y='10' width='10' height='10'/%3e%3c/g%3e%3c/svg%3e")`,
                                 }} />
@@ -362,8 +359,8 @@ export default function BackgroundRemover() {
                                 {processedImage ? (
                                     <Image src={processedImage} alt="Processed" fill className="object-contain p-3 relative z-10" unoptimized />
                                 ) : (
-                                    <div className="absolute inset-0 flex flex-col items-center justify-center text-[var(--color-smoke-600)]">
-                                        <ImageIcon className="w-10 h-10 mb-2 text-[var(--color-wine-300)]" />
+                                    <div className="absolute inset-0 flex flex-col items-center justify-center text-[var(--color-ink-3)]">
+                                        <ImageIcon className="w-10 h-10 mb-2 text-[var(--color-ink-4)]" />
                                         <p className="text-[13px]">{tt.empty}</p>
                                     </div>
                                 )}
@@ -376,7 +373,7 @@ export default function BackgroundRemover() {
 
                             <button
                                 onClick={reset}
-                                className="w-full mt-3 py-2 text-[13px] font-medium text-[var(--color-smoke-600)] hover:text-[var(--color-wine-700)] transition-colors"
+                                className="w-full mt-3 py-2 text-[13px] font-medium text-[var(--color-ink-3)] hover:text-[var(--color-accent-deep)] transition-colors"
                             >
                                 {s.newImage}
                             </button>

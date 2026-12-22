@@ -23,7 +23,6 @@ const SHA_ALGOS = ['SHA-1', 'SHA-256', 'SHA-384', 'SHA-512'] as const;
 
 const STRINGS = {
     th: {
-        kicker: 'HASH · CHECKSUM',
         title: 'สร้างแฮช MD5 / SHA',
         subtitle: 'คำนวณ MD5, SHA-1, SHA-256, SHA-384 และ SHA-512 จากข้อความหรือไฟล์ได้ทันที ทุกอย่างทำงานในเบราว์เซอร์ของคุณ ไม่มีการอัปโหลดข้อมูลไปที่ไหนเลย',
         tabText: 'ข้อความ',
@@ -53,7 +52,6 @@ const STRINGS = {
         securityNote: 'MD5 และ SHA-1 ไม่ปลอดภัยสำหรับงานเข้ารหัสแล้ว เหมาะกับการตรวจสอบความถูกต้องของไฟล์ทั่วไปเท่านั้น ถ้างานต้องการความปลอดภัยแนะนำ SHA-256 ขึ้นไป',
     },
     en: {
-        kicker: 'HASH · CHECKSUM',
         title: 'Hash Generator',
         subtitle: 'Compute MD5, SHA-1, SHA-256, SHA-384 and SHA-512 digests from text or files — instantly, entirely in your browser. Nothing ever leaves your device.',
         tabText: 'Text',
@@ -201,7 +199,6 @@ export default function HashGenerator() {
             icon={<Hash className="w-6 h-6" strokeWidth={2.1} />}
             title={s.title}
             subtitle={s.subtitle}
-            kicker={s.kicker}
             width="wide"
         >
             <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
@@ -231,13 +228,13 @@ export default function HashGenerator() {
                             <div className="flex items-center justify-between mb-2 gap-3">
                                 <label
                                     htmlFor="hash-text-input"
-                                    className="text-[12px] font-semibold tracking-[0.04em] uppercase text-[var(--color-ink-2)]"
+                                    className="text-[12px] font-semibold text-[var(--color-ink-2)]"
                                 >
                                     {s.textLabel}
                                 </label>
                                 <div className="flex items-center gap-2">
                                     {text.length > 0 && (
-                                        <span className="text-[11.5px] text-[var(--color-ink-3)] tabular-nums">
+                                        <span className="text-[12px] text-[var(--color-ink-3)] tabular-nums">
                                             {text.length.toLocaleString()} {s.chars}
                                         </span>
                                     )}
@@ -291,7 +288,7 @@ export default function HashGenerator() {
                                 <span className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[var(--color-surface-2)] text-[var(--color-ink-3)]">
                                     <UploadCloud className="w-6 h-6" strokeWidth={1.9} />
                                 </span>
-                                <p className="text-[14px] font-semibold tracking-[-0.01em] text-[var(--color-ink-2)]">
+                                <p className="text-[14px] font-semibold text-[var(--color-ink-2)]">
                                     {s.dropTitle}
                                 </p>
                                 <p className="text-[12px] text-[var(--color-ink-3)]">{s.dropHint}</p>
@@ -317,15 +314,15 @@ export default function HashGenerator() {
                                 >
                                     <FileText className="w-4 h-4 text-[var(--color-ink-3)] flex-shrink-0" strokeWidth={1.9} />
                                     <div className="flex-1 min-w-0">
-                                        <p className="text-[13px] font-semibold tracking-[-0.01em] text-[var(--color-ink-2)] truncate">
+                                        <p className="text-[13px] font-semibold text-[var(--color-ink-2)] truncate">
                                             {file.name}
                                         </p>
-                                        <p className="text-[11.5px] text-[var(--color-ink-3)] tabular-nums">
+                                        <p className="text-[12px] text-[var(--color-ink-3)] tabular-nums">
                                             {formatBytes(file.size)}
                                         </p>
                                     </div>
                                     {fileBusy && (
-                                        <span className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-[var(--color-ink-3)] flex-shrink-0">
+                                        <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--color-ink-3)] flex-shrink-0">
                                             <Loader2 className="w-3.5 h-3.5 animate-spin" />
                                             {s.computing}
                                         </span>
@@ -333,7 +330,7 @@ export default function HashGenerator() {
                                     <button
                                         onClick={clearFile}
                                         aria-label={s.removeFile}
-                                        className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-[var(--color-ink-3)] hover:text-[#d62828] hover:bg-[#fde5e5] transition-colors duration-200 flex-shrink-0"
+                                        className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-[var(--color-ink-3)] hover:text-[var(--color-danger)] hover:bg-[var(--color-danger-soft)] transition-colors duration-200 flex-shrink-0"
                                     >
                                         <X className="w-3.5 h-3.5" strokeWidth={2.2} />
                                     </button>
@@ -364,10 +361,10 @@ export default function HashGenerator() {
                                     initial={{ opacity: 0, scale: 0.92 }}
                                     animate={{ opacity: 1, scale: 1 }}
                                     transition={{ duration: 0.3, ease: EASE }}
-                                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[12.5px] font-semibold tracking-[-0.01em] flex-shrink-0 self-start sm:self-auto ${
+                                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[12.5px] font-semibold flex-shrink-0 self-start sm:self-auto ${
                                         matchedAlgo
-                                            ? 'bg-[#e7f3ea] text-[#3d6a4a]'
-                                            : 'bg-[#fde5e5] text-[#d62828]'
+                                            ? 'bg-[var(--color-success-soft)] text-[var(--color-success)]'
+                                            : 'bg-[var(--color-danger-soft)] text-[var(--color-danger)]'
                                     }`}
                                 >
                                     {matchedAlgo ? (
@@ -404,7 +401,7 @@ export default function HashGenerator() {
                                             : 'border-[var(--color-line)] bg-white'
                                     }`}
                                 >
-                                    <span className="w-[72px] pt-0.5 flex-shrink-0 font-mono text-[11px] font-semibold tracking-[0.08em] text-[var(--color-ink-3)]">
+                                    <span className="w-[72px] pt-0.5 flex-shrink-0 font-mono text-[12px] font-semibold text-[var(--color-ink-3)]">
                                         {algo}
                                     </span>
                                     <div className="flex-1 min-w-0 pt-0.5">
@@ -420,7 +417,7 @@ export default function HashGenerator() {
                                     </div>
                                     {matched && (
                                         <CheckCircle2
-                                            className="w-4 h-4 mt-1 text-[#3d6a4a] flex-shrink-0"
+                                            className="w-4 h-4 mt-1 text-[var(--color-success)] flex-shrink-0"
                                             strokeWidth={2.1}
                                         />
                                     )}
@@ -437,7 +434,7 @@ export default function HashGenerator() {
                         })}
                     </div>
 
-                    <p className="mt-5 text-[11.5px] leading-relaxed text-[var(--color-ink-4)]">
+                    <p className="mt-5 text-[12px] leading-relaxed text-[var(--color-ink-4)]">
                         {s.securityNote}
                     </p>
                 </ToolCard>

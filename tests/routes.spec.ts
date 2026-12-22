@@ -20,3 +20,31 @@ for (const locale of ['en', 'th'] as const) {
     });
   }
 }
+
+test('home: search, category filter, empty state and palette lead to tools', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('fc-locale', 'en'));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  const tools = page.locator('#tools');
+  const rows = tools.getByRole('link');
+  await expect(rows).toHaveCount(slugs.length);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+
+  await tools.getByRole('button', { name: 'Audio' }).click();
+  await expect(rows).toHaveCount(1);
+  await tools.getByRole('button', { name: 'All', exact: true }).click();
+
+  const search = page.getByRole('searchbox');
+  await search.fill('ลบพื้นหลัง');
+  await expect(rows.first()).toHaveAttribute('href', '/bgrm');
+  await search.fill('zzzz');
+  await expect(rows).toHaveCount(0);
+  await tools.getByRole('button', { name: 'All tools' }).click();
+  await expect(rows).toHaveCount(slugs.length);
+
+  await page.getByRole('button', { name: 'Search' }).click();
+  await page.getByRole('dialog').getByRole('textbox').fill('jwt');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/jwt-decoder$/);
+});

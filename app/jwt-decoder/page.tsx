@@ -236,7 +236,7 @@ function CopyIconButton({ label, text, onCopied, onFailed }: {
 
 function SectionError({ message }: { message: string }) {
     return (
-        <div className="flex items-start gap-2.5 p-4 rounded-xl bg-[#fbf3f4] border border-[#e6b3bd] text-[#a4364c] text-[13px] leading-relaxed">
+        <div className="flex items-start gap-2.5 p-4 rounded-xl bg-[var(--color-danger-soft)] border border-[var(--color-danger-line)] text-[var(--color-danger)] text-[13px] leading-relaxed">
             <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0" strokeWidth={2.1} />
             <span>{message}</span>
         </div>
@@ -246,7 +246,7 @@ function SectionError({ message }: { message: string }) {
 function ClaimRow({ label, children }: { label: string; children: ReactNode }) {
     return (
         <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 py-2.5 border-b border-[var(--color-line)] last:border-b-0">
-            <span className="w-44 flex-shrink-0 text-[11.5px] font-semibold tracking-[0.03em] uppercase text-[var(--color-ink-3)]">
+            <span className="w-44 flex-shrink-0 text-[12px] font-semibold text-[var(--color-ink-3)]">
                 {label}
             </span>
             <div className="flex-1 min-w-0 text-[13px] text-[var(--color-ink-2)] break-all">{children}</div>
@@ -309,13 +309,12 @@ export default function JwtDecoder() {
             icon={<KeyRound className="w-6 h-6" strokeWidth={2.1} />}
             title={s.title}
             subtitle={s.subtitle}
-            kicker="JWT"
             width="wide"
         >
             {/* input */}
             <div className="bg-[var(--color-surface)] rounded-2xl border border-[var(--color-line)] p-5 sm:p-6">
-                <div className="flex items-start justify-between gap-3">
-                    <div className="flex-1 min-w-0">
+                <div className="flex items-start justify-between gap-x-3 flex-wrap">
+                    <div className="flex-1 min-w-48">
                         <FieldLabel hint={s.inputHint}>{s.inputLabel}</FieldLabel>
                     </div>
                     <div className="flex items-center gap-1 flex-shrink-0">
@@ -339,7 +338,7 @@ export default function JwtDecoder() {
                     className="font-mono !text-[12.5px] leading-relaxed"
                 />
                 {decoded.status === 'decoded' && (
-                    <p className="mt-3 font-mono text-[11px] leading-relaxed break-all" aria-hidden>
+                    <p className="mt-3 font-mono text-[12px] leading-relaxed break-all" aria-hidden>
                         <span className="text-[var(--color-accent-deep)]">{decoded.rawParts[0]}</span>
                         <span className="text-[var(--color-ink-4)]">.</span>
                         <span className="text-[var(--color-ink)]">{decoded.rawParts[1]}</span>
@@ -350,8 +349,8 @@ export default function JwtDecoder() {
             </div>
 
             {/* privacy / not-verified note */}
-            <div className="mt-4 flex items-start gap-3 p-4 rounded-2xl bg-[var(--color-accent-soft)] border border-[var(--color-line)]">
-                <ShieldAlert className="w-4 h-4 mt-0.5 text-[var(--color-accent-deep)] flex-shrink-0" strokeWidth={2.1} />
+            <div className="mt-4 flex items-start gap-3 p-4 rounded-2xl bg-[var(--color-warn-soft)] border border-[var(--color-warn-line)]">
+                <ShieldAlert className="w-4 h-4 mt-0.5 text-[var(--color-warn)] flex-shrink-0" strokeWidth={2.1} />
                 <p className="text-[13px] leading-relaxed text-[var(--color-ink)]">{s.note}</p>
             </div>
 
@@ -375,13 +374,13 @@ export default function JwtDecoder() {
                             initial={{ opacity: 0, y: 14 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.45, ease: EASE }}
-                            className="lg:col-span-3 lg:order-2 bg-[var(--color-surface)] rounded-2xl border border-[var(--color-line)] border-t-[3px] border-t-[var(--color-ink)] p-5 sm:p-6"
+                            className="lg:col-span-3 lg:order-2 bg-[var(--color-surface)] rounded-2xl border border-[var(--color-line)] p-5 sm:p-6"
                         >
                             <div className="flex items-center gap-2.5 mb-4">
                                 <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--color-ink)] text-white flex-shrink-0">
                                     <Braces className="w-4 h-4" strokeWidth={2} />
                                 </span>
-                                <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[var(--color-ink-2)] flex-1">
+                                <h2 className="text-[15px] font-sans font-semibold text-[var(--color-ink-2)] flex-1">
                                     {s.payloadTitle}
                                 </h2>
                                 {decoded.payload.ok && (
@@ -400,24 +399,24 @@ export default function JwtDecoder() {
                                         <div className="flex flex-wrap items-center gap-2 mb-4">
                                             {exp !== null ? (
                                                 isExpired ? (
-                                                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#fbf3f4] border border-[#e6b3bd] text-[#a4364c] text-[12px] font-semibold">
+                                                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-danger-soft)] border border-[var(--color-danger-line)] text-[var(--color-danger)] text-[12px] font-semibold">
                                                         <AlertCircle className="w-3.5 h-3.5" strokeWidth={2.2} />
                                                         {s.expired} · {formatRelative(exp * 1000, now, locale)}
                                                     </span>
                                                 ) : (
-                                                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#eef5f0] border border-[#c4dbcb] text-[#3d6a4a] text-[12px] font-semibold">
+                                                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-success-soft)] border border-[var(--color-success-line)] text-[var(--color-success)] text-[12px] font-semibold">
                                                         <CheckCircle2 className="w-3.5 h-3.5" strokeWidth={2.2} />
                                                         {s.validUntil} {formatDateTime(exp * 1000, locale)} · {formatRelative(exp * 1000, now, locale)}
                                                     </span>
                                                 )
                                             ) : (
-                                                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--color-surface-2)] border border-[var(--color-line)] text-[var(--color-ink-3)] text-[12px] font-semibold">
+                                                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-surface-2)] border border-[var(--color-line)] text-[var(--color-ink-3)] text-[12px] font-semibold">
                                                     <Clock3 className="w-3.5 h-3.5" strokeWidth={2.2} />
                                                     {s.noExp}
                                                 </span>
                                             )}
                                             {notYetValid && (
-                                                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--color-accent-soft)] border border-[var(--color-line)] text-[var(--color-accent-deep)] text-[12px] font-semibold">
+                                                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-warn-soft)] border border-[var(--color-warn-line)] text-[var(--color-warn)] text-[12px] font-semibold">
                                                     <Clock3 className="w-3.5 h-3.5" strokeWidth={2.2} />
                                                     {s.notYetValid}
                                                 </span>
@@ -428,7 +427,7 @@ export default function JwtDecoder() {
                                     {/* humanized claims */}
                                     {hasKnownClaims && (
                                         <div className="mb-5">
-                                            <p className="kicker text-[var(--color-ink-3)] mb-1">{s.claimsTitle}</p>
+                                            <p className="text-[13px] font-medium text-[var(--color-ink-3)] mb-1">{s.claimsTitle}</p>
                                             <div>
                                                 {exp !== null && <ClaimRow label={s.claims.exp}>{timeClaim(exp)}</ClaimRow>}
                                                 {iat !== null && <ClaimRow label={s.claims.iat}>{timeClaim(iat)}</ClaimRow>}
@@ -440,7 +439,7 @@ export default function JwtDecoder() {
                                         </div>
                                     )}
 
-                                    <p className="kicker text-[var(--color-ink-3)] mb-2">{s.fullJson}</p>
+                                    <p className="text-[13px] font-medium text-[var(--color-ink-3)] mb-2">{s.fullJson}</p>
                                     <pre className="p-4 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)] font-mono text-[12.5px] leading-relaxed text-[var(--color-ink-2)] overflow-x-auto whitespace-pre-wrap break-all">
                                         {decoded.payload.json}
                                     </pre>
@@ -454,13 +453,13 @@ export default function JwtDecoder() {
                                 initial={{ opacity: 0, y: 14 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.45, ease: EASE, delay: 0.06 }}
-                                className="bg-[var(--color-surface)] rounded-2xl border border-[var(--color-line)] border-t-[3px] border-t-[var(--color-accent)] p-5 sm:p-6"
+                                className="bg-[var(--color-surface)] rounded-2xl border border-[var(--color-line)] p-5 sm:p-6"
                             >
                                 <div className="flex items-center gap-2.5 mb-4">
                                     <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--color-accent-soft)] text-[var(--color-accent-deep)] flex-shrink-0">
                                         <FileJson2 className="w-4 h-4" strokeWidth={2} />
                                     </span>
-                                    <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[var(--color-ink-2)] flex-1">
+                                    <h2 className="text-[15px] font-sans font-semibold text-[var(--color-ink-2)] flex-1">
                                         {s.headerTitle}
                                     </h2>
                                     {decoded.header.ok && (
@@ -477,12 +476,12 @@ export default function JwtDecoder() {
                                         {headerObj && (typeof headerObj.alg === 'string' || typeof headerObj.typ === 'string') && (
                                             <div className="flex flex-wrap gap-2 mb-4">
                                                 {typeof headerObj.alg === 'string' && (
-                                                    <span className="px-2.5 py-1 rounded-md bg-[var(--color-surface-2)] border border-[var(--color-line)] font-mono text-[11.5px] text-[var(--color-ink)]">
+                                                    <span className="px-2.5 py-1 rounded-md bg-[var(--color-surface-2)] border border-[var(--color-line)] font-mono text-[12px] text-[var(--color-ink)]">
                                                         alg: {headerObj.alg}
                                                     </span>
                                                 )}
                                                 {typeof headerObj.typ === 'string' && (
-                                                    <span className="px-2.5 py-1 rounded-md bg-[var(--color-surface-2)] border border-[var(--color-line)] font-mono text-[11.5px] text-[var(--color-ink)]">
+                                                    <span className="px-2.5 py-1 rounded-md bg-[var(--color-surface-2)] border border-[var(--color-line)] font-mono text-[12px] text-[var(--color-ink)]">
                                                         typ: {headerObj.typ}
                                                     </span>
                                                 )}
@@ -499,19 +498,19 @@ export default function JwtDecoder() {
                                 initial={{ opacity: 0, y: 14 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.45, ease: EASE, delay: 0.12 }}
-                                className="bg-[var(--color-surface)] rounded-2xl border border-[var(--color-line)] border-t-[3px] border-t-[var(--color-line-strong)] p-5 sm:p-6"
+                                className="bg-[var(--color-surface)] rounded-2xl border border-[var(--color-line)] p-5 sm:p-6"
                             >
                                 <div className="flex items-center gap-2.5 mb-4">
                                     <span className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--color-surface-2)] text-[var(--color-ink-3)] flex-shrink-0">
                                         <Fingerprint className="w-4 h-4" strokeWidth={2} />
                                     </span>
-                                    <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[var(--color-ink-2)] flex-1">
+                                    <h2 className="text-[15px] font-sans font-semibold text-[var(--color-ink-2)] flex-1">
                                         {s.signatureTitle}
                                     </h2>
                                     <CopyIconButton label={s.copySignature} text={decoded.signature} onCopied={onCopied} onFailed={onFailed} />
                                 </div>
 
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--color-accent-soft)] border border-[var(--color-line)] text-[var(--color-accent-deep)] text-[12px] font-semibold mb-4">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--color-warn-soft)] border border-[var(--color-warn-line)] text-[var(--color-warn)] text-[12px] font-semibold mb-4">
                                     <ShieldAlert className="w-3.5 h-3.5" strokeWidth={2.2} />
                                     {s.notVerified}
                                 </span>

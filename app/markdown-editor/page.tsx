@@ -106,16 +106,16 @@ export default function MarkdownEditor() {
 <html lang="${locale}">
 <head><meta charset="UTF-8"><title>${docTitle}</title>
 <style>
-body { font-family: 'IBM Plex Sans Thai', system-ui, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; line-height: 1.6; color: #1c0d12; background: #f7f4f4; }
-h1, h2, h3 { color: #552834; }
-code { background: #f1dde2; padding: 2px 6px; border-radius: 4px; font-family: 'IBM Plex Mono', monospace; color: #552834; }
-pre { background: #2a131a; color: #faf6f3; padding: 16px; border-radius: 12px; overflow-x: auto; }
+body { font-family: 'IBM Plex Sans Thai', system-ui, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; line-height: 1.6; color: #25302a; background: #ffffff; }
+h1, h2, h3 { color: #121a16; }
+code { background: #eff1ef; padding: 2px 6px; border-radius: 4px; font-family: 'IBM Plex Mono', monospace; color: #0f6b4f; }
+pre { background: #121a16; color: #f7f8f7; padding: 16px; border-radius: 12px; overflow-x: auto; }
 pre code { background: none; padding: 0; color: inherit; }
-blockquote { border-left: 4px solid #c98a98; padding-left: 16px; color: #6f5f5f; margin: 16px 0; }
+blockquote { border-left: 4px solid #87928b; padding-left: 16px; color: #56625b; margin: 16px 0; }
 table { border-collapse: collapse; width: 100%; margin: 16px 0; }
-th, td { border: 1px solid #e2dada; padding: 12px; text-align: left; }
-th { background: #f1dde2; }
-a { color: #552834; }
+th, td { border: 1px solid #dee3df; padding: 12px; text-align: left; }
+th { background: #eff1ef; }
+a { color: #0f6b4f; }
 </style></head><body>${document.getElementById('markdown-preview')?.innerHTML || ''}</body></html>`;
         const blob = new Blob([html], { type: 'text/html' });
         const url = URL.createObjectURL(blob);
@@ -275,28 +275,27 @@ a { color: #552834; }
         });
     };
 
-    const toolBtn = "px-3 py-2 rounded-xl text-[13px] font-medium text-[var(--color-wine-700)] hover:bg-[var(--color-wine-50)] transition-colors";
+    const toolBtn = "px-3 py-2 rounded-xl text-[13px] font-medium text-[var(--color-ink)] hover:bg-[var(--color-surface-2)] transition-colors";
 
     return (
         <ToolShell
             icon={<Edit className="w-6 h-6" strokeWidth={2.1} />}
             title={tt.title}
             subtitle={tt.subtitle}
-            kicker="Markdown"
             width="xwide"
         >
-            <div className="bg-white rounded-2xl p-3 border-[1.5px] border-[var(--color-wine-100)] shadow-soft mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="bg-white rounded-2xl p-3 border-[1.5px] border-[var(--color-line)] shadow-soft mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-1">
                     <button onClick={() => insertMarkdown('h1')} className={toolBtn}>H1</button>
                     <button onClick={() => insertMarkdown('h2')} className={toolBtn}>H2</button>
-                    <span className="w-px h-5 bg-[var(--color-wine-100)] mx-1" />
-                    <button onClick={() => insertMarkdown('bold')} className={`${toolBtn} font-bold`}>B</button>
+                    <span className="w-px h-5 bg-[var(--color-surface-3)] mx-1" />
+                    <button onClick={() => insertMarkdown('bold')} className={`${toolBtn} font-semibold`}>B</button>
                     <button onClick={() => insertMarkdown('italic')} className={`${toolBtn} italic`}>I</button>
                     <button onClick={() => insertMarkdown('code')} className={`${toolBtn} font-mono`}>{'</>'}</button>
-                    <span className="w-px h-5 bg-[var(--color-wine-100)] mx-1" />
+                    <span className="w-px h-5 bg-[var(--color-surface-3)] mx-1" />
                     <button onClick={() => insertMarkdown('link')} className={toolBtn}>Link</button>
                     <button onClick={() => insertMarkdown('ul')} className={toolBtn}>• List</button>
-                    <span className="w-px h-5 bg-[var(--color-wine-100)] mx-1" />
+                    <span className="w-px h-5 bg-[var(--color-surface-3)] mx-1" />
                     <button
                         onClick={() => fileInputRef.current?.click()}
                         className={`${toolBtn} inline-flex items-center gap-1.5`}
@@ -341,21 +340,21 @@ a { color: #552834; }
                 animate={{ opacity: 1, y: 0 }}
                 className="grid grid-cols-1 lg:grid-cols-2 gap-4 h-[660px]"
             >
-                <div className="flex flex-col bg-white rounded-3xl border-[1.5px] border-[var(--color-wine-100)] shadow-soft overflow-hidden">
-                    <div className="flex items-center justify-between px-5 py-3 border-b border-[var(--color-wine-100)] bg-[var(--color-wine-50)]">
-                        <h3 className="font-semibold text-[var(--color-wine-700)] text-[13px] inline-flex items-center gap-2">
+                <div className="flex flex-col bg-white rounded-3xl border-[1.5px] border-[var(--color-line)] shadow-soft overflow-hidden">
+                    <div className="flex items-center justify-between px-5 py-3 border-b border-[var(--color-line)] bg-[var(--color-surface-2)]">
+                        <h3 className="font-sans font-semibold text-[var(--color-ink)] text-[13px] inline-flex items-center gap-2">
                             <FileText className="w-3.5 h-3.5" />
                             {tt.editor}
                         </h3>
                         <div className="flex items-center gap-2">
-                            <div className="text-[12px] text-[var(--color-smoke-600)]">
+                            <div className="text-[12px] text-[var(--color-ink-3)]">
                                 {wordCount} {tt.words} · {charCount} {tt.chars}
                             </div>
                             <button
                                 onClick={() => copyText(markdown)}
                                 aria-label={s.copyMarkdown}
                                 title={s.copyMarkdown}
-                                className="p-1.5 rounded-lg text-[var(--color-wine-700)] hover:bg-[var(--color-wine-100)] transition-colors"
+                                className="p-1.5 rounded-lg text-[var(--color-ink)] hover:bg-[var(--color-surface-3)] transition-colors"
                             >
                                 <Copy className="w-3.5 h-3.5" />
                             </button>
@@ -378,14 +377,14 @@ a { color: #552834; }
                             e.preventDefault();
                             loadFile(file);
                         }}
-                        className="flex-grow w-full p-6 resize-none outline-none font-mono text-[13.5px] text-[var(--color-wine-800)] bg-white"
+                        className="flex-grow w-full p-6 resize-none outline-none font-mono text-[13.5px] text-[var(--color-ink-2)] bg-white"
                         placeholder="Write Markdown here..."
                     />
                 </div>
 
-                <div className="flex flex-col bg-white rounded-3xl border-[1.5px] border-[var(--color-wine-100)] shadow-soft overflow-hidden">
-                    <div className="flex items-center justify-between px-5 py-3 border-b border-[var(--color-wine-100)] bg-[var(--color-wine-50)]">
-                        <h3 className="font-semibold text-[var(--color-wine-700)] text-[13px] inline-flex items-center gap-2">
+                <div className="flex flex-col bg-white rounded-3xl border-[1.5px] border-[var(--color-line)] shadow-soft overflow-hidden">
+                    <div className="flex items-center justify-between px-5 py-3 border-b border-[var(--color-line)] bg-[var(--color-surface-2)]">
+                        <h3 className="font-sans font-semibold text-[var(--color-ink)] text-[13px] inline-flex items-center gap-2">
                             <Eye className="w-3.5 h-3.5" />
                             {tt.preview}
                         </h3>
@@ -393,7 +392,7 @@ a { color: #552834; }
                             onClick={() => copyText(document.getElementById('markdown-preview')?.innerHTML ?? '')}
                             aria-label={s.copyHtml}
                             title={s.copyHtml}
-                            className="p-1.5 rounded-lg text-[var(--color-wine-700)] hover:bg-[var(--color-wine-100)] transition-colors"
+                            className="p-1.5 rounded-lg text-[var(--color-ink)] hover:bg-[var(--color-surface-3)] transition-colors"
                         >
                             <Copy className="w-3.5 h-3.5" />
                         </button>
@@ -401,16 +400,17 @@ a { color: #552834; }
                     <div
                         id="markdown-preview"
                         className="flex-grow overflow-auto p-6 prose prose-sm max-w-none
-                          prose-headings:text-[var(--color-wine-700)]
-                          prose-p:text-[var(--color-smoke-800)]
-                          prose-a:text-[var(--color-wine-600)] prose-a:no-underline hover:prose-a:underline
-                          prose-strong:text-[var(--color-wine-700)]
-                          prose-code:text-[var(--color-wine-700)] prose-code:bg-[var(--color-wine-100)] prose-code:px-1 prose-code:py-0.5 prose-code:rounded
-                          prose-pre:bg-[var(--color-wine-800)] prose-pre:text-[var(--color-cream)]
-                          prose-blockquote:border-[var(--color-wine-300)] prose-blockquote:text-[var(--color-smoke-600)]
-                          prose-ul:text-[var(--color-smoke-800)]
-                          prose-ol:text-[var(--color-smoke-800)]
-                          prose-li:text-[var(--color-smoke-800)]"
+                          prose-headings:text-[var(--color-ink)]
+                          prose-p:text-[var(--color-ink-2)]
+                          prose-a:text-[var(--color-accent)]
+                          prose-strong:text-[var(--color-ink)]
+                          prose-code:text-[var(--color-ink)] prose-code:bg-[var(--color-surface-3)] prose-code:px-1 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none
+                          [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-white
+                          prose-pre:bg-[var(--color-ink-2)] prose-pre:text-white
+                          prose-blockquote:border-[var(--color-ink-4)] prose-blockquote:text-[var(--color-ink-3)]
+                          prose-ul:text-[var(--color-ink-2)]
+                          prose-ol:text-[var(--color-ink-2)]
+                          prose-li:text-[var(--color-ink-2)]"
                     >
                         <ReactMarkdown remarkPlugins={[remarkGfm]}>
                             {markdown}
@@ -419,7 +419,7 @@ a { color: #552834; }
                 </div>
             </motion.div>
 
-            <div className="text-center mt-4 text-[12.5px] text-[var(--color-smoke-600)] inline-flex items-center gap-1.5 w-full justify-center">
+            <div className="text-center mt-4 text-[12.5px] text-[var(--color-ink-3)] inline-flex items-center gap-1.5 w-full justify-center">
                 <Save className="w-3.5 h-3.5" />
                 {tt.autosave}
             </div>

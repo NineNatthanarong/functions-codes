@@ -370,14 +370,13 @@ export default function Base64Tool() {
     };
 
     const textareaBase =
-        'flex-grow w-full p-4 rounded-2xl border-[1.5px] transition-all resize-none font-mono text-[13px] leading-relaxed bg-white focus:outline-none focus:border-[var(--color-accent)] focus:ring-4 focus:ring-[var(--color-accent-soft)]';
+        'flex-grow w-full p-4 rounded-2xl border-[1.5px] transition-colors resize-none font-mono text-[13px] leading-relaxed bg-white focus:border-[var(--color-accent)]';
 
     return (
         <ToolShell
             icon={<Binary className="w-6 h-6" strokeWidth={2.1} />}
             title={s.title}
             subtitle={s.subtitle}
-            kicker="BASE64"
             width="xwide"
             actions={
                 <SegmentedControl<Tab>
@@ -425,7 +424,7 @@ export default function Base64Tool() {
                             {/* plain text side */}
                             <div className="flex flex-col h-[420px] sm:h-[480px]">
                                 <div className="flex items-center justify-between mb-3">
-                                    <span className="inline-flex items-center gap-2 text-[12.5px] font-semibold tracking-wide text-[var(--color-ink)]">
+                                    <span className="inline-flex items-center gap-2 text-[12.5px] font-semibold text-[var(--color-ink)]">
                                         <FileText className="w-3.5 h-3.5" />
                                         {s.plainLabel}
                                         <span className="font-normal text-[var(--color-ink-4)]">
@@ -450,12 +449,12 @@ export default function Base64Tool() {
                             <div className="flex flex-col h-[420px] sm:h-[480px]">
                                 <div className="flex items-center justify-between mb-3">
                                     {decodeError ? (
-                                        <span className="inline-flex items-center gap-2 text-[12.5px] font-semibold tracking-wide text-[#d62828]">
+                                        <span className="inline-flex items-center gap-2 text-[12.5px] font-semibold text-[var(--color-danger)]">
                                             <AlertCircle className="w-3.5 h-3.5" />
                                             {s.base64Label}
                                         </span>
                                     ) : (
-                                        <span className="inline-flex items-center gap-2 text-[12.5px] font-semibold tracking-wide text-[var(--color-ink)]">
+                                        <span className="inline-flex items-center gap-2 text-[12.5px] font-semibold text-[var(--color-ink)]">
                                             <Binary className="w-3.5 h-3.5" />
                                             {s.base64Label}
                                             <span className="font-normal text-[var(--color-ink-4)]">
@@ -475,7 +474,7 @@ export default function Base64Tool() {
                                     spellCheck={false}
                                     className={`${textareaBase} ${
                                         decodeError
-                                            ? 'border-[#e6b3b3] text-[#a42828] bg-[#fdf5f5]'
+                                            ? 'border-[var(--color-danger-line)] text-[var(--color-danger)] bg-[var(--color-danger-soft)]'
                                             : 'border-[var(--color-line)] text-[var(--color-ink-2)] placeholder:text-[var(--color-ink-4)]'
                                     }`}
                                 />
@@ -485,7 +484,7 @@ export default function Base64Tool() {
                                             initial={{ opacity: 0, y: -4 }}
                                             animate={{ opacity: 1, y: 0 }}
                                             transition={{ duration: 0.25, ease: EASE }}
-                                            className="inline-flex items-start gap-1.5 text-[12.5px] text-[#d62828]"
+                                            className="inline-flex items-start gap-1.5 text-[12.5px] text-[var(--color-danger)]"
                                         >
                                             <AlertCircle className="w-3.5 h-3.5 mt-[1.5px] flex-shrink-0" />
                                             {decodeError === 'base64' ? s.errInvalidBase64 : s.errNotUtf8}
@@ -506,7 +505,7 @@ export default function Base64Tool() {
                     >
                         {/* ── encode card: file -> base64 ── */}
                         <ToolCard>
-                            <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[var(--color-ink-2)]">
+                            <h2 className="text-[15px] font-sans font-semibold text-[var(--color-ink-2)]">
                                 {s.encodeCardTitle}
                             </h2>
                             <p className="mt-1 text-[12.5px] text-[var(--color-ink-3)] leading-[1.5]">
@@ -545,7 +544,7 @@ export default function Base64Tool() {
                                     className={`w-7 h-7 ${dragging ? 'text-[var(--color-accent-deep)]' : 'text-[var(--color-ink-3)]'}`}
                                     strokeWidth={1.8}
                                 />
-                                <p className="text-[13.5px] font-semibold tracking-[-0.01em] text-[var(--color-ink-2)] text-center">
+                                <p className="text-[13.5px] font-semibold text-[var(--color-ink-2)] text-center">
                                     {s.dropHint}
                                 </p>
                                 <p className="text-[12px] text-[var(--color-ink-3)] text-center">{s.dropSub}</p>
@@ -580,7 +579,7 @@ export default function Base64Tool() {
                                             <span className="text-[var(--color-ink-3)]">
                                                 {s.fileSize}: {formatBytes(encoded.size)}
                                             </span>
-                                            <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[var(--color-accent-soft)] text-[var(--color-ink-2)] font-mono text-[11px]">
+                                            <span className="inline-flex items-center px-2 py-0.5 rounded-lg bg-[var(--color-accent-soft)] text-[var(--color-ink-2)] font-mono text-[12px]">
                                                 {encoded.mime}
                                             </span>
                                         </div>
@@ -610,7 +609,7 @@ export default function Base64Tool() {
                                                 readOnly
                                                 value={encoded.b64}
                                                 spellCheck={false}
-                                                className="w-full h-32 p-3 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-2)] font-mono text-[11.5px] leading-relaxed text-[var(--color-ink)] resize-none focus:outline-none"
+                                                className="w-full h-32 p-3 rounded-xl border border-[var(--color-line)] bg-[var(--color-surface-2)] font-mono text-[12px] leading-relaxed text-[var(--color-ink)] resize-none"
                                             />
                                         </div>
 
@@ -635,7 +634,7 @@ export default function Base64Tool() {
 
                         {/* ── decode card: base64 -> file ── */}
                         <ToolCard>
-                            <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[var(--color-ink-2)]">
+                            <h2 className="text-[15px] font-sans font-semibold text-[var(--color-ink-2)]">
                                 {s.decodeCardTitle}
                             </h2>
                             <p className="mt-1 text-[12.5px] text-[var(--color-ink-3)] leading-[1.5]">
@@ -649,21 +648,21 @@ export default function Base64Tool() {
                                     onChange={(e) => setPasteInput(e.target.value)}
                                     placeholder={s.pastePlaceholder}
                                     spellCheck={false}
-                                    className={`w-full h-40 p-3 rounded-xl border-[1.5px] font-mono text-[11.5px] leading-relaxed resize-none transition-all focus:outline-none focus:border-[var(--color-accent)] focus:ring-4 focus:ring-[var(--color-accent-soft)] ${
+                                    className={`w-full h-40 p-3 rounded-xl border-[1.5px] font-mono text-[12px] leading-relaxed resize-none transition-colors focus:border-[var(--color-accent)] ${
                                         parsed && !parsed.ok
-                                            ? 'border-[#e6b3b3] text-[#a42828] bg-[#fdf5f5]'
+                                            ? 'border-[var(--color-danger-line)] text-[var(--color-danger)] bg-[var(--color-danger-soft)]'
                                             : 'border-[var(--color-line)] bg-white text-[var(--color-ink-2)] placeholder:text-[var(--color-ink-4)]'
                                     }`}
                                 />
                                 <div className="min-h-[24px] mt-2">
                                     {parsed && !parsed.ok && (
-                                        <p className="inline-flex items-start gap-1.5 text-[12.5px] text-[#d62828]">
+                                        <p className="inline-flex items-start gap-1.5 text-[12.5px] text-[var(--color-danger)]">
                                             <AlertCircle className="w-3.5 h-3.5 mt-[1.5px] flex-shrink-0" />
                                             {s.errInvalidBase64}
                                         </p>
                                     )}
                                     {parsed && parsed.ok && (
-                                        <p className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-[#3d6a4a]">
+                                        <p className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-[var(--color-success)]">
                                             <span className="inline-flex items-center gap-1.5 font-semibold">
                                                 <CheckCircle2 className="w-3.5 h-3.5" />
                                                 {s.decodedReady}
@@ -671,7 +670,7 @@ export default function Base64Tool() {
                                             <span className="text-[var(--color-ink-3)]">
                                                 {s.fileSize}: {formatBytes(parsed.size)}
                                             </span>
-                                            <span className="font-mono text-[11px] text-[var(--color-ink-3)]">
+                                            <span className="font-mono text-[12px] text-[var(--color-ink-3)]">
                                                 {parsed.mime}
                                             </span>
                                         </p>

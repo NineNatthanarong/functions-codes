@@ -215,11 +215,10 @@ export default function PDFTools() {
             icon={<FileText className="w-6 h-6" strokeWidth={2.1} />}
             title={tt.title}
             subtitle={tt.subtitle}
-            kicker="PDF"
             width="xwide"
         >
             <div className="flex justify-center mb-6">
-                <div className="inline-flex p-1 bg-[var(--color-wine-50)] border border-[var(--color-wine-100)] rounded-2xl">
+                <div className="inline-flex p-1 bg-[var(--color-surface-2)] border border-[var(--color-line)] rounded-2xl">
                     {tabs.map((tab) => {
                         const active = activeTab === tab.key;
                         return (
@@ -228,13 +227,13 @@ export default function PDFTools() {
                                 onClick={() => setActiveTab(tab.key)}
                                 className={cn(
                                     'relative px-5 py-2.5 rounded-xl text-[13.5px] font-semibold transition-colors inline-flex items-center gap-2',
-                                    active ? 'text-[var(--color-cream)]' : 'text-[var(--color-wine-700)] hover:text-[var(--color-wine-600)]'
+                                    active ? 'text-white' : 'text-[var(--color-ink)] hover:text-[var(--color-accent-deep)]'
                                 )}
                             >
                                 {active && (
                                     <motion.span
                                         layoutId="pdf-tab"
-                                        className="absolute inset-0 bg-[var(--color-wine-700)] rounded-xl -z-0"
+                                        className="absolute inset-0 bg-[var(--color-accent)] rounded-xl -z-0"
                                         transition={{ type: 'spring', stiffness: 380, damping: 28 }}
                                     />
                                 )}
@@ -252,10 +251,10 @@ export default function PDFTools() {
                 <label
                     htmlFor="pdf-upload"
                     className={cn(
-                        'block border-2 border-dashed rounded-2xl p-10 text-center cursor-pointer transition-all mb-6',
+                        'block border-2 border-dashed rounded-2xl p-10 text-center cursor-pointer transition-colors mb-6',
                         isDragging
-                            ? 'border-[var(--color-wine-400)] bg-[var(--color-wine-50)]'
-                            : 'border-[var(--color-wine-200)] hover:border-[var(--color-wine-400)] hover:bg-[var(--color-wine-50)] focus-within:border-[var(--color-wine-400)]'
+                            ? 'border-[var(--color-accent)] bg-[var(--color-surface-2)]'
+                            : 'border-[var(--color-line-strong)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-2)] focus-within:border-[var(--color-accent)]'
                     )}
                     onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
                     onDragLeave={(e) => {
@@ -276,22 +275,20 @@ export default function PDFTools() {
                         onChange={handleFileUpload}
                     />
                     <motion.div
-                        animate={{ y: [0, -4, 0] }}
-                        transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-                        className="w-16 h-16 bg-[var(--color-wine-100)] rounded-2xl flex items-center justify-center mb-4 mx-auto text-[var(--color-wine-700)]"
+                        className="w-16 h-16 bg-[var(--color-surface-3)] rounded-2xl flex items-center justify-center mb-4 mx-auto text-[var(--color-ink)]"
                     >
                         <Upload className="w-7 h-7" />
                     </motion.div>
-                    <h3 className="text-base font-semibold text-[var(--color-wine-700)] mb-1.5">
+                    <h3 className="text-base font-sans font-semibold text-[var(--color-ink)] mb-1.5">
                         {activeTab === 'merge' ? tt.uploadMerge : tt.uploadSingle}
                     </h3>
-                    <p className="text-[13px] text-[var(--color-smoke-600)]">{tt.uploadHint}</p>
+                    <p className="text-[13px] text-[var(--color-ink-3)]">{tt.uploadHint}</p>
                 </label>
 
                 {uploadedPDFs.length > 0 && (
                     <div className="space-y-3 mb-6">
                         <div className="flex items-center justify-between">
-                            <h3 className="text-[12.5px] font-semibold tracking-wide text-[var(--color-wine-700)]">{tt.files}</h3>
+                            <h3 className="text-[12.5px] font-sans font-semibold text-[var(--color-ink)]">{tt.files}</h3>
                             <GhostButton tone="danger" onClick={clearAll}>
                                 <Trash2 className="w-3.5 h-3.5" />
                                 {t.common.clearAll}
@@ -302,13 +299,13 @@ export default function PDFTools() {
                                 key={pdf.id}
                                 initial={{ opacity: 0, x: -8 }}
                                 animate={{ opacity: 1, x: 0 }}
-                                className="flex items-center justify-between p-4 bg-[var(--color-wine-50)] rounded-2xl border border-[var(--color-wine-100)]"
+                                className="flex items-center justify-between p-4 bg-[var(--color-surface-2)] rounded-2xl border border-[var(--color-line)]"
                             >
                                 <div className="flex items-center gap-3 overflow-hidden">
-                                    <FileText className="w-7 h-7 text-[var(--color-wine-700)] shrink-0" />
+                                    <FileText className="w-7 h-7 text-[var(--color-ink)] shrink-0" />
                                     <div className="min-w-0">
-                                        <p className="font-semibold text-[var(--color-wine-700)] truncate">{pdf.name}</p>
-                                        <p className="text-[12px] text-[var(--color-smoke-600)]">{pdf.pageCount} {tt.pages} · {formatSize(pdf.file.size)}</p>
+                                        <p className="font-semibold text-[var(--color-ink)] truncate">{pdf.name}</p>
+                                        <p className="text-[12px] text-[var(--color-ink-3)]">{pdf.pageCount} {tt.pages} · {formatSize(pdf.file.size)}</p>
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-1 shrink-0 ml-3">
@@ -318,7 +315,7 @@ export default function PDFTools() {
                                                 onClick={() => movePDF(index, -1)}
                                                 disabled={index === 0}
                                                 aria-label={`${s.moveUp}: ${pdf.name}`}
-                                                className="p-2 text-[var(--color-wine-700)] hover:bg-[var(--color-wine-100)] rounded-xl transition-colors disabled:opacity-30 disabled:pointer-events-none"
+                                                className="p-2 text-[var(--color-ink)] hover:bg-[var(--color-surface-3)] rounded-xl transition-colors disabled:opacity-30 disabled:pointer-events-none"
                                             >
                                                 <ChevronUp className="w-4 h-4" />
                                             </button>
@@ -326,7 +323,7 @@ export default function PDFTools() {
                                                 onClick={() => movePDF(index, 1)}
                                                 disabled={index === uploadedPDFs.length - 1}
                                                 aria-label={`${s.moveDown}: ${pdf.name}`}
-                                                className="p-2 text-[var(--color-wine-700)] hover:bg-[var(--color-wine-100)] rounded-xl transition-colors disabled:opacity-30 disabled:pointer-events-none"
+                                                className="p-2 text-[var(--color-ink)] hover:bg-[var(--color-surface-3)] rounded-xl transition-colors disabled:opacity-30 disabled:pointer-events-none"
                                             >
                                                 <ChevronDown className="w-4 h-4" />
                                             </button>
@@ -335,7 +332,7 @@ export default function PDFTools() {
                                     <button
                                         onClick={() => removePDF(pdf.id)}
                                         aria-label={`${s.remove} ${pdf.name}`}
-                                        className="p-2 text-[#a4364c] hover:bg-[#fbe3e7] rounded-xl transition-colors"
+                                        className="p-2 text-[var(--color-danger)] hover:bg-[var(--color-danger-soft)] rounded-xl transition-colors"
                                     >
                                         <Trash2 className="w-4 h-4" />
                                     </button>
@@ -348,7 +345,7 @@ export default function PDFTools() {
                 {activeTab === 'split' && uploadedPDFs.length === 1 && (
                     <div className="mb-6">
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <h3 className="text-[13px] font-semibold text-[var(--color-ink)]">
+                            <h3 className="text-[13px] font-sans font-semibold text-[var(--color-ink)]">
                                 {tt.selectPages}
                                 <span className="ml-2 font-normal text-[var(--color-ink-3)]">
                                     {' · '}{s.selectedCount(selectedPages.length)}
@@ -379,7 +376,7 @@ export default function PDFTools() {
                 )}
 
                 {requirementHint && (
-                    <p className="text-[12.5px] text-[var(--color-smoke-600)] text-center mb-3">{requirementHint}</p>
+                    <p className="text-[12.5px] text-[var(--color-ink-3)] text-center mb-3">{requirementHint}</p>
                 )}
                 <PrimaryButton
                     onClick={handleProcess}
@@ -388,7 +385,7 @@ export default function PDFTools() {
                 >
                     {isProcessing ? (
                         <>
-                            <div className="w-4 h-4 border-2 border-[var(--color-cream)] border-t-transparent rounded-full animate-spin" />
+                            <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                             {tt.processing}
                         </>
                     ) : (

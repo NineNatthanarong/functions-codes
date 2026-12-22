@@ -7,6 +7,8 @@ import {
 
 export type ToolCategory = 'file' | 'image' | 'dev' | 'write' | 'audio' | 'fun';
 
+export const CATEGORY_ORDER: ToolCategory[] = ['image', 'file', 'write', 'dev', 'audio', 'fun'];
+
 /**
  * Single source of truth for every tool on the site.
  * Homepage grid, command palette, related-tools, and sitemap all derive from this list.

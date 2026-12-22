@@ -159,14 +159,14 @@ export default function ConversionList({ files: initialFiles, onReset }: Convers
 
     return (
         <div className="w-full max-w-3xl mx-auto space-y-6">
-            <div className="flex flex-col sm:flex-row justify-between items-center gap-3 bg-white p-4 rounded-2xl border-[1.5px] border-[var(--color-wine-100)] shadow-soft">
+            <div className="flex flex-col sm:flex-row justify-between items-center gap-3 bg-white p-4 rounded-2xl border-[1.5px] border-[var(--color-line)] shadow-soft">
                 <div className="flex items-center gap-3">
-                    <label htmlFor="target-format" className="text-[12.5px] font-semibold tracking-wide text-[var(--color-wine-700)]">{tt.convertTo}</label>
+                    <label htmlFor="target-format" className="text-[12.5px] font-semibold text-[var(--color-ink)]">{tt.convertTo}</label>
                     <select
                         id="target-format"
                         value={targetFormat}
                         onChange={(e) => handleFormatChange(e.target.value as ConversionFormat)}
-                        className="bg-[var(--color-wine-50)] border-[1.5px] border-[var(--color-wine-100)] text-[var(--color-wine-700)] text-[13px] rounded-xl focus:ring-2 focus:ring-[var(--color-wine-100)] focus:border-[var(--color-wine-600)] block px-3 py-2 outline-none"
+                        className="bg-[var(--color-surface-2)] border-[1.5px] border-[var(--color-line)] text-[var(--color-ink)] text-[13px] rounded-xl focus:border-[var(--color-accent)] block px-3 py-2 outline-none"
                         disabled={isConvertingAll || isAnyConverting}
                     >
                         <option value="image/png">PNG</option>
@@ -194,15 +194,15 @@ export default function ConversionList({ files: initialFiles, onReset }: Convers
                 {fileItems.map((item) => (
                     <div
                         key={item.id}
-                        className="flex items-center justify-between p-4 bg-white rounded-2xl border-[1.5px] border-[var(--color-wine-100)] shadow-soft"
+                        className="flex items-center justify-between p-4 bg-white rounded-2xl border-[1.5px] border-[var(--color-line)] shadow-soft"
                     >
                         <div className="flex items-center gap-4 overflow-hidden">
-                            <div className="p-2.5 bg-[var(--color-wine-50)] rounded-xl shrink-0">
-                                <FileText className="w-5 h-5 text-[var(--color-wine-700)]" />
+                            <div className="p-2.5 bg-[var(--color-surface-2)] rounded-xl shrink-0">
+                                <FileText className="w-5 h-5 text-[var(--color-ink)]" />
                             </div>
                             <div className="min-w-0">
-                                <p className="text-[13.5px] font-semibold text-[var(--color-wine-700)] truncate">{item.file.name}</p>
-                                <p className="text-[12px] text-[var(--color-smoke-600)]">
+                                <p className="text-[13.5px] font-semibold text-[var(--color-ink)] truncate">{item.file.name}</p>
+                                <p className="text-[12px] text-[var(--color-ink-3)]">
                                     {(item.file.size / 1024 / 1024).toFixed(2)} MB
                                 </p>
                             </div>
@@ -210,17 +210,17 @@ export default function ConversionList({ files: initialFiles, onReset }: Convers
 
                         <div className="flex items-center gap-3 shrink-0">
                             {item.status === 'converting' && (
-                                <div className="w-4 h-4 border-2 border-[var(--color-wine-600)] border-t-transparent rounded-full animate-spin" />
+                                <div className="w-4 h-4 border-2 border-[var(--color-accent)] border-t-transparent rounded-full animate-spin" />
                             )}
                             {item.status === 'completed' && item.result && (
                                 <>
-                                    <span className="hidden sm:inline text-[12px] text-[var(--color-smoke-600)]">
+                                    <span className="hidden sm:inline text-[12px] text-[var(--color-ink-3)]">
                                         {item.result.length > 1 ? `${item.result.length} ${s.files} · ` : ''}
                                         {(item.result.reduce((sum, f) => sum + f.blob.size, 0) / 1024 / 1024).toFixed(2)} MB
                                     </span>
                                     <button
                                         onClick={() => handleDownload(item)}
-                                        className="text-[var(--color-wine-700)] hover:text-[var(--color-wine-600)] font-semibold text-[13px]"
+                                        className="text-[var(--color-ink)] hover:text-[var(--color-accent-deep)] font-semibold text-[13px]"
                                     >
                                         {tt.download}
                                     </button>
@@ -228,11 +228,11 @@ export default function ConversionList({ files: initialFiles, onReset }: Convers
                             )}
                             {item.status === 'error' && (
                                 <>
-                                    <span className="text-[#a4364c] text-[12.5px]">{item.error}</span>
+                                    <span className="text-[var(--color-danger)] text-[12.5px]">{item.error}</span>
                                     <button
                                         onClick={() => convertFile(item)}
                                         disabled={isConvertingAll}
-                                        className="text-[var(--color-wine-700)] hover:text-[var(--color-wine-600)] font-semibold text-[13px] disabled:opacity-40"
+                                        className="text-[var(--color-ink)] hover:text-[var(--color-accent-deep)] font-semibold text-[13px] disabled:opacity-40"
                                     >
                                         {s.retry}
                                     </button>
@@ -242,7 +242,7 @@ export default function ConversionList({ files: initialFiles, onReset }: Convers
                                 <button
                                     onClick={() => convertFile(item)}
                                     disabled={isConvertingAll}
-                                    className="text-[var(--color-wine-700)] hover:text-[var(--color-wine-600)] font-semibold text-[13px] disabled:opacity-40"
+                                    className="text-[var(--color-ink)] hover:text-[var(--color-accent-deep)] font-semibold text-[13px] disabled:opacity-40"
                                 >
                                     {s.convertOne}
                                 </button>
@@ -251,7 +251,7 @@ export default function ConversionList({ files: initialFiles, onReset }: Convers
                                 onClick={() => handleRemove(item.id)}
                                 disabled={isConvertingAll || item.status === 'converting'}
                                 aria-label={`${s.remove}: ${item.file.name}`}
-                                className="p-1.5 rounded-lg text-[var(--color-smoke-600)] hover:text-[#a4364c] hover:bg-[var(--color-wine-50)] transition-colors disabled:opacity-40"
+                                className="p-1.5 rounded-lg text-[var(--color-ink-3)] hover:text-[var(--color-danger)] hover:bg-[var(--color-surface-2)] transition-colors disabled:opacity-40"
                             >
                                 <X className="w-4 h-4" />
                             </button>
