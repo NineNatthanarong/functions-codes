@@ -195,7 +195,6 @@ export default function WatermarkPage() {
             icon={<Stamp className="w-6 h-6" strokeWidth={2.1} />}
             title={tt.title}
             subtitle={tt.subtitle}
-            kicker="Watermark"
             width="xwide"
         >
             <input
@@ -212,21 +211,19 @@ export default function WatermarkPage() {
             {!imgEl ? (
                 <div className="max-w-xl mx-auto">
                     <div
-                        className="rounded-3xl border-2 border-dashed border-[var(--color-wine-200)] bg-white hover:border-[var(--color-wine-400)] hover:bg-[var(--color-wine-50)]/50 transition-all p-12 text-center cursor-pointer group"
+                        className="rounded-3xl border-2 border-dashed border-[var(--color-line-strong)] bg-white hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-2)]/50 transition-colors p-12 text-center cursor-pointer group"
                         onClick={() => fileRef.current?.click()}
                         onDragOver={onDragOverFiles}
                         onDrop={onDropFiles}
                     >
                         <motion.div
-                            animate={{ y: [0, -4, 0] }}
-                            transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-                            className="w-16 h-16 bg-[var(--color-wine-100)] rounded-2xl flex items-center justify-center mb-4 mx-auto text-[var(--color-wine-700)] group-hover:bg-[var(--color-wine-700)] group-hover:text-[var(--color-cream)] transition-colors"
+                            className="w-16 h-16 bg-[var(--color-surface-3)] rounded-2xl flex items-center justify-center mb-4 mx-auto text-[var(--color-ink)] group-hover:bg-[var(--color-accent)] group-hover:text-white transition-colors"
                         >
                             <Upload className="w-7 h-7" />
                         </motion.div>
-                        <h3 className="text-lg font-semibold text-[var(--color-wine-700)] mb-1.5">{tt.uploadTitle}</h3>
-                        <p className="text-[var(--color-smoke-600)] text-sm">{tt.uploadHint}</p>
-                        <p className="text-[var(--color-smoke-600)] text-xs mt-1">{s.pasteHint}</p>
+                        <h3 className="text-lg font-sans font-semibold text-[var(--color-ink)] mb-1.5">{tt.uploadTitle}</h3>
+                        <p className="text-[var(--color-ink-3)] text-sm">{tt.uploadHint}</p>
+                        <p className="text-[var(--color-ink-3)] text-xs mt-1">{s.pasteHint}</p>
                     </div>
                 </div>
             ) : (
@@ -236,11 +233,11 @@ export default function WatermarkPage() {
                     onDrop={onDropFiles}
                 >
                     <ToolCard className="p-3">
-                        <div className="relative w-full bg-[var(--color-wine-50)] rounded-2xl overflow-hidden">
+                        <div className="relative w-full bg-[var(--color-surface-2)] rounded-2xl overflow-hidden">
                             <canvas ref={canvasRef} className="w-full h-auto block" />
                             <button
                                 onClick={() => fileRef.current?.click()}
-                                className="absolute top-2.5 right-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 border border-[var(--color-wine-100)] text-[12px] font-semibold text-[var(--color-wine-700)] hover:bg-white transition-colors shadow-sm"
+                                className="absolute top-2.5 right-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 border border-[var(--color-line)] text-[12px] font-semibold text-[var(--color-ink)] hover:bg-white transition-colors shadow-sm"
                             >
                                 <Upload className="w-3.5 h-3.5" />
                                 {s.changeImage}
@@ -275,8 +272,8 @@ export default function WatermarkPage() {
                                             key={opt.v}
                                             onClick={() => setPos(opt.v as Position)}
                                             className={`px-2 py-2 rounded-xl text-[12px] font-semibold transition-colors ${pos === opt.v
-                                                ? 'bg-[var(--color-wine-700)] text-[var(--color-cream)]'
-                                                : 'bg-[var(--color-wine-50)] text-[var(--color-wine-700)] border border-[var(--color-wine-100)] hover:bg-[var(--color-wine-100)]'
+                                                ? 'bg-[var(--color-accent)] text-white'
+                                                : 'bg-[var(--color-surface-2)] text-[var(--color-ink)] border border-[var(--color-line)] hover:bg-[var(--color-surface-3)]'
                                                 }`}
                                         >
                                             {opt.label}
@@ -294,7 +291,7 @@ export default function WatermarkPage() {
                                     value={size}
                                     onChange={(e) => setSize(parseInt(e.target.value))}
                                     aria-label={tt.sizeLabel}
-                                    className="w-full h-2 bg-[var(--color-wine-100)] rounded-full appearance-none cursor-pointer accent-[var(--color-wine-700)]"
+                                    className="w-full h-2 bg-[var(--color-surface-3)] rounded-full appearance-none cursor-pointer accent-[var(--color-accent)]"
                                 />
                             </div>
 
@@ -308,7 +305,7 @@ export default function WatermarkPage() {
                                     value={opacity}
                                     onChange={(e) => setOpacity(parseFloat(e.target.value))}
                                     aria-label={tt.opacityLabel}
-                                    className="w-full h-2 bg-[var(--color-wine-100)] rounded-full appearance-none cursor-pointer accent-[var(--color-wine-700)]"
+                                    className="w-full h-2 bg-[var(--color-surface-3)] rounded-full appearance-none cursor-pointer accent-[var(--color-accent)]"
                                 />
                             </div>
 
@@ -321,7 +318,7 @@ export default function WatermarkPage() {
                                     value={rotation}
                                     onChange={(e) => setRotation(parseInt(e.target.value))}
                                     aria-label={tt.rotationLabel}
-                                    className="w-full h-2 bg-[var(--color-wine-100)] rounded-full appearance-none cursor-pointer accent-[var(--color-wine-700)]"
+                                    className="w-full h-2 bg-[var(--color-surface-3)] rounded-full appearance-none cursor-pointer accent-[var(--color-accent)]"
                                 />
                             </div>
 
@@ -333,7 +330,7 @@ export default function WatermarkPage() {
                                         value={color}
                                         onChange={(e) => setColor(e.target.value)}
                                         aria-label={tt.colorLabel}
-                                        className="w-12 h-12 rounded-2xl cursor-pointer border-[1.5px] border-[var(--color-wine-100)] p-1 bg-white"
+                                        className="w-12 h-12 rounded-2xl cursor-pointer border-[1.5px] border-[var(--color-line)] p-1 bg-white"
                                     />
                                     <div className="flex items-center gap-1.5">
                                         <button
@@ -341,8 +338,8 @@ export default function WatermarkPage() {
                                             aria-label={s.whiteColor}
                                             title={s.whiteColor}
                                             className={`w-8 h-8 rounded-full bg-white border-[1.5px] transition-colors ${color.toUpperCase() === '#FFFFFF'
-                                                ? 'border-[var(--color-wine-700)]'
-                                                : 'border-[var(--color-wine-100)] hover:border-[var(--color-wine-400)]'
+                                                ? 'border-[var(--color-accent)]'
+                                                : 'border-[var(--color-line)] hover:border-[var(--color-accent)]'
                                                 }`}
                                         />
                                         <button
@@ -350,19 +347,19 @@ export default function WatermarkPage() {
                                             aria-label={s.blackColor}
                                             title={s.blackColor}
                                             className={`w-8 h-8 rounded-full bg-black border-[1.5px] transition-colors ${color.toUpperCase() === '#000000'
-                                                ? 'border-[var(--color-wine-700)]'
-                                                : 'border-[var(--color-wine-100)] hover:border-[var(--color-wine-400)]'
+                                                ? 'border-[var(--color-accent)]'
+                                                : 'border-[var(--color-line)] hover:border-[var(--color-accent)]'
                                                 }`}
                                         />
                                     </div>
-                                    <span className="text-[12.5px] text-[var(--color-smoke-600)] uppercase font-mono">{color}</span>
+                                    <span className="text-[12.5px] text-[var(--color-ink-3)] uppercase font-mono">{color}</span>
                                 </div>
                             </div>
 
                             <div className="flex flex-col sm:flex-row gap-2 pt-2">
                                 <button
                                     onClick={reset}
-                                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-[var(--color-wine-50)] border-[1.5px] border-[var(--color-wine-100)] text-[13.5px] font-semibold text-[var(--color-wine-700)] hover:bg-[var(--color-wine-100)] transition-colors"
+                                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-[var(--color-surface-2)] border-[1.5px] border-[var(--color-line)] text-[13.5px] font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface-3)] transition-colors"
                                 >
                                     <RefreshCw className="w-3.5 h-3.5" />
                                     {t.common.reset}

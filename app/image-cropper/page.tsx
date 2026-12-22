@@ -334,7 +334,6 @@ export default function ImageCropperPage() {
             icon={<Crop className="w-6 h-6" strokeWidth={2.1} />}
             title={tt.title}
             subtitle={tt.subtitle}
-            kicker="Image"
             width="xwide"
         >
             <input
@@ -354,7 +353,7 @@ export default function ImageCropperPage() {
                         role="button"
                         tabIndex={0}
                         aria-label={tt.uploadTitle}
-                        className={`border-2 border-dashed transition-all p-12 text-center cursor-pointer group hover:border-[var(--color-ink)] hover:bg-[var(--color-surface-2)] ${dragOver ? 'border-[var(--color-accent)] bg-[var(--color-accent-soft)]' : 'border-[var(--color-ink-3)] bg-white'}`}
+                        className={`rounded-3xl border-2 border-dashed transition-colors p-12 text-center cursor-pointer group hover:border-[var(--color-ink)] hover:bg-[var(--color-surface-2)] ${dragOver ? 'border-[var(--color-accent)] bg-[var(--color-accent-soft)]' : 'border-[var(--color-ink-3)] bg-white'}`}
                         onClick={() => fileRef.current?.click()}
                         onKeyDown={(e) => {
                             if (e.key === 'Enter' || e.key === ' ') {
@@ -372,14 +371,12 @@ export default function ImageCropperPage() {
                         }}
                     >
                         <motion.div
-                            animate={{ y: [0, -4, 0] }}
-                            transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-                            className="w-16 h-16 bg-[var(--color-wine-100)] rounded-2xl flex items-center justify-center mb-4 mx-auto text-[var(--color-wine-700)] group-hover:bg-[var(--color-wine-700)] group-hover:text-[var(--color-cream)] transition-colors"
+                            className="w-16 h-16 bg-[var(--color-surface-3)] rounded-2xl flex items-center justify-center mb-4 mx-auto text-[var(--color-ink)] group-hover:bg-[var(--color-accent)] group-hover:text-white transition-colors"
                         >
                             <Upload className="w-7 h-7" />
                         </motion.div>
-                        <h3 className="text-lg font-semibold text-[var(--color-wine-700)] mb-1.5">{tt.uploadTitle}</h3>
-                        <p className="text-[var(--color-smoke-600)] text-sm">{tt.uploadHint}</p>
+                        <h3 className="text-lg font-sans font-semibold text-[var(--color-ink)] mb-1.5">{tt.uploadTitle}</h3>
+                        <p className="text-[var(--color-ink-3)] text-sm">{tt.uploadHint}</p>
                     </div>
                 </div>
             ) : (
@@ -394,7 +391,7 @@ export default function ImageCropperPage() {
                     <ToolCard className="p-3">
                         <div
                             ref={containerRef}
-                            className="relative w-full bg-[var(--color-wine-50)] rounded-2xl overflow-hidden select-none touch-none"
+                            className="relative w-full bg-[var(--color-surface-2)] rounded-2xl overflow-hidden select-none touch-none"
                             style={{ aspectRatio: `${srcW} / ${srcH}` }}
                         >
                             {/* base image — rotate/flip already baked into displayUrl */}
@@ -406,7 +403,7 @@ export default function ImageCropperPage() {
                             />
 
                             {/* dim overlay */}
-                            <div className="absolute inset-0 bg-[var(--color-wine-900)]/55 pointer-events-none" />
+                            <div className="absolute inset-0 bg-[var(--color-ink-2)]/55 pointer-events-none" />
 
                             {/* crop window */}
                             <div
@@ -415,7 +412,7 @@ export default function ImageCropperPage() {
                                 tabIndex={0}
                                 role="group"
                                 aria-label={s.cropArea}
-                                className="absolute border-[1.5px] border-[var(--color-cream)] cursor-move bg-transparent outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-cream)]/80"
+                                className="absolute border-[1.5px] border-white cursor-move bg-transparent outline-none focus-visible:ring-white/80"
                                 style={{
                                     left: `${crop.x * 100}%`,
                                     top: `${crop.y * 100}%`,
@@ -443,12 +440,12 @@ export default function ImageCropperPage() {
                                 {/* rule-of-thirds */}
                                 <div className="absolute inset-0 grid grid-cols-3 grid-rows-3 pointer-events-none">
                                     {Array.from({ length: 9 }).map((_, i) => (
-                                        <div key={i} className="border border-[var(--color-cream)]/30" />
+                                        <div key={i} className="border border-white/30" />
                                     ))}
                                 </div>
 
                                 {/* live pixel readout */}
-                                <span className="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-[var(--color-wine-900)]/70 text-[var(--color-cream)] text-[10px] font-medium tabular-nums whitespace-nowrap pointer-events-none">
+                                <span className="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-[var(--color-ink-2)]/70 text-white text-[12px] font-medium tabular-nums whitespace-nowrap pointer-events-none">
                                     {Math.round(crop.w * srcW)} × {Math.round(crop.h * srcH)}
                                 </span>
 
@@ -458,7 +455,7 @@ export default function ImageCropperPage() {
                                         key={c}
                                         aria-hidden="true"
                                         onPointerDown={(e) => { e.stopPropagation(); onPointerDown(e, 'resize', c); }}
-                                        className="absolute w-3 h-3 bg-[var(--color-cream)] border-2 border-[var(--color-wine-700)] rounded-full"
+                                        className="absolute w-3 h-3 bg-white border-2 border-[var(--color-accent)] rounded-full"
                                         style={{
                                             cursor: `${c}-resize`,
                                             left: c.includes('w') ? -6 : 'auto',
@@ -539,7 +536,7 @@ export default function ImageCropperPage() {
                                         value={quality}
                                         onChange={(e) => setQuality(parseFloat(e.target.value))}
                                         aria-label={tt.quality}
-                                        className="w-full h-2 bg-[var(--color-wine-100)] rounded-full appearance-none cursor-pointer accent-[var(--color-wine-700)]"
+                                        className="w-full h-2 bg-[var(--color-surface-3)] rounded-full appearance-none cursor-pointer accent-[var(--color-accent)]"
                                     />
                                 </div>
                             )}

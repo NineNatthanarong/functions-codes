@@ -31,7 +31,6 @@ type ErrorState =
 
 const STRINGS = {
     th: {
-        kicker: 'CSV ↔ JSON',
         title: 'แปลง CSV ↔ JSON',
         subtitle:
             'วาง CSV จาก Excel หรือ JSON จาก API แล้วระบบแปลงให้ทันทีที่พิมพ์ รองรับช่องที่มีเครื่องหมายคำพูด ขึ้นบรรทัดใหม่ในเซลล์ และตัวคั่นหลายแบบ ทุกอย่างทำงานในเบราว์เซอร์ ข้อมูลไม่ถูกส่งไปไหน',
@@ -74,7 +73,6 @@ const STRINGS = {
         errMixed: 'สมาชิกในอาเรย์ต้องเป็นออบเจ็กต์ทั้งหมด หรือเป็นอาเรย์ทั้งหมด',
     },
     en: {
-        kicker: 'CSV ↔ JSON',
         title: 'CSV ↔ JSON Converter',
         subtitle:
             'Paste CSV from Excel or JSON from an API and it converts live as you type. Handles quoted fields, newlines inside cells, and custom delimiters. Everything runs in your browser — nothing gets uploaded.',
@@ -345,14 +343,13 @@ export default function CsvJsonConverter() {
             icon={<Table className="w-6 h-6" strokeWidth={2.1} />}
             title={s.title}
             subtitle={s.subtitle}
-            kicker={s.kicker}
             width="xwide"
             actions={<SegmentedControl options={dirOptions} value={direction} onChange={setDirection} />}
         >
             {/* options row */}
             <div className="mb-6 flex flex-wrap items-center gap-x-8 gap-y-4 px-5 py-4 rounded-2xl bg-[var(--color-surface)] border border-[var(--color-line)]">
                 <div className="flex items-center gap-3">
-                    <span className="kicker text-[var(--color-ink-3)]">{s.delimiterLabel}</span>
+                    <span className="text-[13px] font-medium text-[var(--color-ink-3)]">{s.delimiterLabel}</span>
                     <SegmentedControl options={delimOptions} value={delimiter} onChange={setDelimiter} />
                 </div>
                 <ToggleSwitch
@@ -378,7 +375,7 @@ export default function CsvJsonConverter() {
                     className="flex flex-col lg:h-full lg:min-h-0"
                 >
                     <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className="inline-flex items-center gap-2 text-[12.5px] font-semibold tracking-[-0.01em] text-[var(--color-ink-2)]">
+                        <span className="inline-flex items-center gap-2 text-[12.5px] font-semibold text-[var(--color-ink-2)]">
                             <InputIcon className="w-3.5 h-3.5 text-[var(--color-ink-3)]" />
                             {isCsvInput ? s.inputCsv : s.inputJson}
                         </span>
@@ -408,7 +405,7 @@ export default function CsvJsonConverter() {
                         placeholder={isCsvInput ? s.placeholderCsv : s.placeholderJson}
                         spellCheck={false}
                         wrap="off"
-                        className="flex-grow h-[300px] lg:h-auto lg:min-h-0 w-full p-4 rounded-2xl border-[1.5px] border-[var(--color-line)] bg-white font-mono text-[13px] leading-relaxed text-[var(--color-ink-2)] placeholder:text-[var(--color-ink-4)] focus:outline-none focus:border-[var(--color-accent)] focus:ring-4 focus:ring-[var(--color-accent-soft)] transition-all resize-none overflow-auto"
+                        className="flex-grow h-[300px] lg:h-auto lg:min-h-0 w-full p-4 rounded-2xl border-[1.5px] border-[var(--color-line)] bg-white font-mono text-[13px] leading-relaxed text-[var(--color-ink-2)] placeholder:text-[var(--color-ink-4)] focus:border-[var(--color-accent)] transition-colors resize-none overflow-auto"
                     />
                 </motion.div>
 
@@ -420,16 +417,16 @@ export default function CsvJsonConverter() {
                     className="flex flex-col lg:h-full lg:min-h-0"
                 >
                     <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
-                        <span className="inline-flex items-center gap-2 text-[12.5px] font-semibold tracking-[-0.01em] text-[var(--color-ink-2)]">
+                        <span className="inline-flex items-center gap-2 text-[12.5px] font-semibold text-[var(--color-ink-2)]">
                             <OutputIcon className="w-3.5 h-3.5 text-[var(--color-ink-3)]" />
                             {isCsvInput ? s.outputJson : s.outputCsv}
                             {error ? (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#fbf3f4] text-[11.5px] font-semibold text-[#a4364c]">
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[var(--color-danger-soft)] text-[12px] font-semibold text-[var(--color-danger)]">
                                     <AlertCircle className="w-3 h-3" />
                                     {s.invalid}
                                 </span>
                             ) : output ? (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#eef5f0] text-[11.5px] font-semibold text-[#3d6a4a]">
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[var(--color-success-soft)] text-[12px] font-semibold text-[var(--color-success)]">
                                     <CheckCircle className="w-3 h-3" />
                                     {s.statusOk.replace('{n}', rowCount.toLocaleString())}
                                 </span>
@@ -459,12 +456,12 @@ export default function CsvJsonConverter() {
 
             {/* inline error */}
             {errorInfo && (
-                <div className="mt-5 flex items-start gap-3 p-4 rounded-2xl border border-[#e6b3bd] bg-[#fbf3f4]">
-                    <AlertCircle className="w-4 h-4 text-[#a4364c] mt-0.5 flex-shrink-0" />
+                <div className="mt-5 flex items-start gap-3 p-4 rounded-2xl border border-[var(--color-danger-line)] bg-[var(--color-danger-soft)]">
+                    <AlertCircle className="w-4 h-4 text-[var(--color-danger)] mt-0.5 flex-shrink-0" />
                     <div className="min-w-0">
-                        <p className="text-[13px] font-semibold text-[#a4364c]">{errorInfo.headline}</p>
+                        <p className="text-[13px] font-semibold text-[var(--color-danger)]">{errorInfo.headline}</p>
                         {errorInfo.detail && (
-                            <p className="mt-1 font-mono text-[12px] text-[#a4364c]/75 break-all">{errorInfo.detail}</p>
+                            <p className="mt-1 font-mono text-[12px] text-[var(--color-danger)]/75 break-all">{errorInfo.detail}</p>
                         )}
                     </div>
                 </div>
@@ -479,8 +476,8 @@ export default function CsvJsonConverter() {
                     className="mt-8"
                 >
                     <div className="flex items-baseline justify-between gap-2 mb-3">
-                        <span className="kicker text-[var(--color-ink-3)]">{s.previewTitle}</span>
-                        <span className="text-[11.5px] text-[var(--color-ink-3)]">
+                        <span className="text-[13px] font-medium text-[var(--color-ink-3)]">{s.previewTitle}</span>
+                        <span className="text-[12px] text-[var(--color-ink-3)]">
                             {s.previewHint
                                 .replace('{shown}', String(preview.rows.length))
                                 .replace('{total}', preview.total.toLocaleString())}
@@ -506,7 +503,7 @@ export default function CsvJsonConverter() {
                                 </thead>
                                 <tbody>
                                     {preview.rows.map((row, ri) => (
-                                        <tr key={ri} className={ri % 2 === 1 ? 'bg-[var(--color-base-tint)]' : ''}>
+                                        <tr key={ri} className={ri % 2 === 1 ? 'bg-[var(--color-surface-2)]' : ''}>
                                             <td className="px-3.5 py-2 text-[var(--color-ink-4)] border-b border-[var(--color-line)]">
                                                 {ri + 1}
                                             </td>
@@ -560,7 +557,7 @@ function ToggleSwitch({
                     }`}
                 />
             </span>
-            <span className="text-[13px] font-medium tracking-[-0.01em] text-[var(--color-ink-2)]">{label}</span>
+            <span className="text-[13px] font-medium text-[var(--color-ink-2)]">{label}</span>
         </button>
     );
 }

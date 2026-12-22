@@ -134,7 +134,6 @@ export default function DiffViewer() {
             icon={<ArrowRightLeft className="w-6 h-6" strokeWidth={2.1} />}
             title={tt.title}
             subtitle={tt.subtitle}
-            kicker="Diff"
             width="xwide"
         >
             <ToolCard className="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -177,7 +176,7 @@ export default function DiffViewer() {
                         onDragOver={handleDragOver}
                         onDrop={handleDrop(setOldText)}
                         placeholder={tt.oldPlaceholder}
-                        className="w-full h-64 p-4 rounded-2xl border-[1.5px] border-[var(--color-wine-100)] focus:outline-none focus:border-[var(--color-wine-600)] focus:ring-4 focus:ring-[var(--color-wine-100)] transition-all resize-none font-mono text-[13px] bg-white text-[var(--color-wine-800)] placeholder:text-[var(--color-smoke-600)]/60"
+                        className="w-full h-64 p-4 rounded-2xl border-[1.5px] border-[var(--color-line)] focus:border-[var(--color-accent)] transition-colors resize-none font-mono text-[13px] bg-white text-[var(--color-ink-2)] placeholder:text-[var(--color-ink-3)]/60"
                     />
                 </div>
                 <div>
@@ -190,22 +189,22 @@ export default function DiffViewer() {
                         onDragOver={handleDragOver}
                         onDrop={handleDrop(setNewText)}
                         placeholder={tt.newPlaceholder}
-                        className="w-full h-64 p-4 rounded-2xl border-[1.5px] border-[var(--color-wine-100)] focus:outline-none focus:border-[var(--color-wine-600)] focus:ring-4 focus:ring-[var(--color-wine-100)] transition-all resize-none font-mono text-[13px] bg-white text-[var(--color-wine-800)] placeholder:text-[var(--color-smoke-600)]/60"
+                        className="w-full h-64 p-4 rounded-2xl border-[1.5px] border-[var(--color-line)] focus:border-[var(--color-accent)] transition-colors resize-none font-mono text-[13px] bg-white text-[var(--color-ink-2)] placeholder:text-[var(--color-ink-3)]/60"
                     />
                 </div>
             </div>
 
             <ToolCard className="overflow-hidden p-0">
-                <div className="px-6 py-3.5 border-b border-[var(--color-wine-100)] bg-[var(--color-wine-50)] flex items-center justify-between gap-3 flex-wrap">
-                    <h3 className="text-[12.5px] font-semibold tracking-wide text-[var(--color-wine-700)]">
+                <div className="px-6 py-3.5 border-b border-[var(--color-line)] bg-[var(--color-surface-2)] flex items-center justify-between gap-3 flex-wrap">
+                    <h3 className="text-[12.5px] font-sans font-semibold text-[var(--color-ink)]">
                         {tt.result}
                     </h3>
                     <div className="flex items-center gap-2">
                         {diffResult.length > 0 && !isIdentical && (
-                            <span className="font-mono text-[11.5px] whitespace-nowrap">
-                                <span className="bg-[#dbe8d3] text-[#2c4a26] px-1.5 py-0.5 rounded">+{stats.added} {s.added}</span>
+                            <span className="font-mono text-[12px] whitespace-nowrap">
+                                <span className="bg-[var(--color-success-soft)] text-[var(--color-success)] px-1.5 py-0.5 rounded">+{stats.added} {s.added}</span>
                                 {' '}
-                                <span className="bg-[#f4d6d9] text-[#7a2a36] px-1.5 py-0.5 rounded">−{stats.removed} {s.removed}</span>
+                                <span className="bg-[var(--color-danger-soft)] text-[var(--color-danger)] px-1.5 py-0.5 rounded">−{stats.removed} {s.removed}</span>
                             </span>
                         )}
                         <GhostButton onClick={copyResult} disabled={diffResult.length === 0} className="px-2 py-1">
@@ -215,14 +214,14 @@ export default function DiffViewer() {
                     </div>
                 </div>
                 {isLargeInput && mode !== 'lines' && (
-                    <div className="px-6 py-2 border-b border-[var(--color-wine-100)] bg-[#faf3dc] text-[12px] text-[#8a6d1f]">
+                    <div className="px-6 py-2 border-b border-[var(--color-line)] bg-[var(--color-warn-soft)] text-[12px] text-[var(--color-warn)]">
                         {s.largeNote}
                     </div>
                 )}
                 <div className="p-6 font-mono text-[13px] whitespace-pre-wrap break-words leading-relaxed">
                     <motion.div key={mode} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
                         {isIdentical ? (
-                            <span className="inline-flex items-center gap-2 text-[#2c4a26] font-medium">
+                            <span className="inline-flex items-center gap-2 text-[var(--color-success)] font-medium">
                                 <CheckCircle2 className="w-4 h-4 flex-shrink-0" strokeWidth={2} />
                                 {s.identical}
                             </span>
@@ -231,9 +230,9 @@ export default function DiffViewer() {
                                 <span
                                     key={idx}
                                     className={cn(
-                                        part.added ? 'bg-[#dbe8d3] text-[#2c4a26] px-0.5 rounded' :
-                                            part.removed ? 'bg-[#f4d6d9] text-[#7a2a36] px-0.5 rounded line-through opacity-80' :
-                                                'text-[var(--color-smoke-600)]'
+                                        part.added ? 'bg-[var(--color-success-soft)] text-[var(--color-success)] px-0.5 rounded' :
+                                            part.removed ? 'bg-[var(--color-danger-soft)] text-[var(--color-danger)] px-0.5 rounded line-through opacity-80' :
+                                                'text-[var(--color-ink-3)]'
                                     )}
                                 >
                                     {part.value}
@@ -241,7 +240,7 @@ export default function DiffViewer() {
                             ))
                         )}
                         {diffResult.length === 0 && (
-                            <span className="text-[var(--color-smoke-600)]/60 italic">{tt.empty}</span>
+                            <span className="text-[var(--color-ink-3)]/60 italic">{tt.empty}</span>
                         )}
                     </motion.div>
                 </div>

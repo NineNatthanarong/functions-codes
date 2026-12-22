@@ -27,7 +27,6 @@ const LIMITS = [
 
 const STRINGS = {
     th: {
-        kicker: 'Text · Realtime',
         title: 'นับคำ & ตัวอักษร',
         subtitle:
             'พิมพ์หรือวางข้อความ แล้วดูจำนวนคำ ตัวอักษร ประโยค ย่อหน้า พร้อมเวลาอ่านแบบสด ๆ รองรับการตัดคำภาษาไทยเต็มรูปแบบ — ทุกอย่างทำงานในเบราว์เซอร์ ข้อความไม่ถูกส่งไปไหน',
@@ -60,7 +59,6 @@ const STRINGS = {
         keywordsEmpty: 'พิมพ์ข้อความก่อน แล้วคำที่ใช้บ่อยจะมาโผล่ตรงนี้',
     },
     en: {
-        kicker: 'Text · Realtime',
         title: 'Word & Character Counter',
         subtitle:
             'Type or paste your text and watch words, characters, sentences, paragraphs, and reading time update live. Full Thai word segmentation included — everything runs in your browser, nothing gets uploaded.',
@@ -154,7 +152,6 @@ export default function WordCounter() {
             icon={<Sigma className="w-6 h-6" strokeWidth={2.1} />}
             title={s.title}
             subtitle={s.subtitle}
-            kicker={s.kicker}
             width="xwide"
             actions={
                 <>
@@ -204,11 +201,11 @@ export default function WordCounter() {
                 >
                     <ToolCard>
                         <div className="flex items-baseline justify-between gap-3 mb-5">
-                            <span className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.04em] uppercase text-[var(--color-ink-2)]">
+                            <span className="inline-flex items-center gap-2 text-[12px] font-semibold text-[var(--color-ink-2)]">
                                 <Gauge className="w-3.5 h-3.5 text-[var(--color-accent-deep)]" strokeWidth={2.2} />
                                 {s.limitsTitle}
                             </span>
-                            <span className="text-[11px] text-[var(--color-ink-4)]">{s.limitsHint}</span>
+                            <span className="text-[12px] text-[var(--color-ink-4)]">{s.limitsHint}</span>
                         </div>
                         <div className="flex flex-col gap-5">
                             {LIMITS.map((l) => {
@@ -217,21 +214,21 @@ export default function WordCounter() {
                                 const over = used > l.limit;
                                 const warn = !over && used >= l.limit * 0.9;
                                 const barColor = over
-                                    ? '#d62828'
+                                    ? 'var(--color-danger)'
                                     : warn
-                                        ? 'var(--color-accent-deep)'
+                                        ? 'var(--color-warn)'
                                         : 'var(--color-accent)';
                                 return (
                                     <div key={l.label}>
                                         <div className="flex items-baseline justify-between gap-3 mb-1.5">
-                                            <span className="text-[13px] font-semibold tracking-[-0.01em] text-[var(--color-ink-2)]">
+                                            <span className="text-[13px] font-semibold text-[var(--color-ink-2)]">
                                                 {l.label}
                                             </span>
                                             <span
                                                 className={cn(
-                                                    'font-mono text-[11.5px] tabular-nums',
+                                                    'text-[12px] tabular-nums',
                                                     over
-                                                        ? 'text-[#d62828] font-semibold'
+                                                        ? 'text-[var(--color-danger)] font-semibold'
                                                         : 'text-[var(--color-ink-3)]'
                                                 )}
                                             >
@@ -253,8 +250,8 @@ export default function WordCounter() {
                                         </div>
                                         <p
                                             className={cn(
-                                                'mt-1.5 text-[11px]',
-                                                over ? 'text-[#d62828]' : 'text-[var(--color-ink-4)]'
+                                                'mt-1.5 text-[12px]',
+                                                over ? 'text-[var(--color-danger)]' : 'text-[var(--color-ink-4)]'
                                             )}
                                         >
                                             {over ? s.over(used - l.limit) : s.left(l.limit - used)}
@@ -267,11 +264,11 @@ export default function WordCounter() {
 
                     <ToolCard>
                         <div className="flex items-baseline justify-between gap-3 mb-5">
-                            <span className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.04em] uppercase text-[var(--color-ink-2)]">
+                            <span className="inline-flex items-center gap-2 text-[12px] font-semibold text-[var(--color-ink-2)]">
                                 <Hash className="w-3.5 h-3.5 text-[var(--color-accent-deep)]" strokeWidth={2.2} />
                                 {s.keywordsTitle}
                             </span>
-                            <span className="text-[11px] text-[var(--color-ink-4)]">{s.keywordsHint}</span>
+                            <span className="text-[12px] text-[var(--color-ink-4)]">{s.keywordsHint}</span>
                         </div>
                         {stats.keywords.length === 0 ? (
                             <p className="text-[13px] leading-[1.6] text-[var(--color-ink-4)]">
@@ -284,10 +281,10 @@ export default function WordCounter() {
                                         key={k.word}
                                         className="inline-flex max-w-full items-center gap-2 pl-3.5 pr-1.5 py-1.5 rounded-full bg-[var(--color-surface-2)] border border-[var(--color-line)]"
                                     >
-                                        <span className="truncate text-[12.5px] font-medium tracking-[-0.01em] text-[var(--color-ink-2)]">
+                                        <span className="truncate text-[12.5px] font-medium text-[var(--color-ink-2)]">
                                             {k.word}
                                         </span>
-                                        <span className="inline-flex items-center justify-center min-w-[24px] h-[20px] px-1.5 rounded-full bg-[var(--color-accent-soft)] font-mono text-[10.5px] font-semibold tabular-nums text-[var(--color-accent-deep)]">
+                                        <span className="inline-flex items-center justify-center min-w-[24px] h-[20px] px-1.5 rounded-lg bg-[var(--color-accent-soft)] tabular-nums text-[12px] font-semibold tabular-nums text-[var(--color-accent-deep)]">
                                             {k.count}
                                         </span>
                                     </span>
@@ -316,14 +313,14 @@ function StatCard({
             transition={{ duration: 0.45, ease: EASE, delay }}
             className="rounded-2xl bg-[var(--color-surface)] border border-[var(--color-line)] p-4"
         >
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--color-ink-3)] truncate">
+            <p className="text-[12px] text-[var(--color-ink-3)] truncate">
                 {label}
             </p>
-            <p className="mt-1.5 text-[20px] sm:text-[22px] font-bold tracking-[-0.02em] leading-tight text-[var(--color-ink-2)] tabular-nums break-words">
+            <p className="mt-1.5 text-[20px] sm:text-[22px] font-semibold leading-tight text-[var(--color-ink-2)] tabular-nums break-words">
                 {value}
             </p>
             {sub && (
-                <p className="mt-0.5 text-[11px] text-[var(--color-ink-4)] truncate">{sub}</p>
+                <p className="mt-0.5 text-[12px] text-[var(--color-ink-4)] truncate">{sub}</p>
             )}
         </motion.div>
     );

@@ -128,7 +128,6 @@ export default function LoremIpsumGenerator() {
             icon={<Type className="w-6 h-6" strokeWidth={2.1} />}
             title={tt.title}
             subtitle={tt.subtitle}
-            kicker="Lorem Ipsum"
             width="wide"
         >
             <ToolCard className="mb-6">
@@ -169,7 +168,7 @@ export default function LoremIpsumGenerator() {
             <ToolCard className="relative group">
                 <button
                     onClick={copy}
-                    className="absolute top-4 right-4 p-2 rounded-xl bg-white border border-[var(--color-wine-100)] text-[var(--color-wine-700)] hover:bg-[var(--color-wine-50)] opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100 transition-opacity"
+                    className="absolute top-4 right-4 p-2 rounded-xl bg-white border border-[var(--color-line)] text-[var(--color-ink)] hover:bg-[var(--color-surface-2)] opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100 transition-opacity"
                     title={tt.copy}
                     aria-label={tt.copy}
                 >
@@ -181,7 +180,7 @@ export default function LoremIpsumGenerator() {
                     animate={{ opacity: 1 }}
                 >
                     {generatedText.split('\n\n').map((para, i) => (
-                        <p key={i} className="text-[15px] text-[var(--color-smoke-600)] leading-relaxed mb-4 last:mb-0">
+                        <p key={i} className="text-[15px] text-[var(--color-ink-3)] leading-relaxed mb-4 last:mb-0">
                             {para}
                         </p>
                     ))}

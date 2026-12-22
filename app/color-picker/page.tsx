@@ -182,7 +182,6 @@ export default function ColorPickerPage() {
             icon={<Pipette className="w-6 h-6" strokeWidth={2.1} />}
             title={tt.title}
             subtitle={tt.subtitle}
-            kicker="Color"
             width="wide"
         >
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.2fr] gap-6">
@@ -195,20 +194,20 @@ export default function ColorPickerPage() {
                             </PrimaryButton>
                         )}
                         {supported === false && (
-                            <p className="text-[12.5px] text-[#a4364c] bg-[#fbe3e7] border border-[#f0c8d0] rounded-2xl p-3 text-center">
+                            <p className="text-[12.5px] text-[var(--color-danger)] bg-[var(--color-danger-soft)] border border-[var(--color-danger-line)] rounded-2xl p-3 text-center">
                                 {tt.notSupported}
                             </p>
                         )}
 
                         <div className="relative">
-                            <div className="absolute inset-x-0 top-1/2 h-px bg-[var(--color-wine-100)]" />
-                            <span className="relative bg-white px-3 text-[11px] tracking-[0.22em] uppercase text-[var(--color-smoke-600)] font-semibold inline-block left-1/2 -translate-x-1/2">
+                            <div className="absolute inset-x-0 top-1/2 h-px bg-[var(--color-surface-3)]" />
+                            <span className="relative bg-white px-3 text-[12px] text-[var(--color-ink-3)] font-semibold inline-block left-1/2 -translate-x-1/2">
                                 {t.common.tipLabel}
                             </span>
                         </div>
 
                         <div>
-                            <p className="text-[13px] font-semibold text-[var(--color-wine-700)] mb-2">{tt.uploadFallback}</p>
+                            <p className="text-[13px] font-semibold text-[var(--color-ink)] mb-2">{tt.uploadFallback}</p>
                             <input
                                 ref={fileRef}
                                 type="file"
@@ -230,19 +229,19 @@ export default function ColorPickerPage() {
                                     const file = e.dataTransfer.files?.[0];
                                     if (file) onUpload(file);
                                 }}
-                                className={`w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border-[1.5px] border-dashed text-[13.5px] font-semibold text-[var(--color-wine-700)] hover:bg-[var(--color-wine-100)] transition-colors ${dragging ? 'bg-[var(--color-wine-100)] border-[var(--color-wine-400)]' : 'bg-[var(--color-wine-50)] border-[var(--color-wine-200)]'}`}
+                                className={`w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl border-[1.5px] border-dashed text-[13.5px] font-semibold text-[var(--color-ink)] hover:bg-[var(--color-surface-3)] transition-colors ${dragging ? 'bg-[var(--color-surface-3)] border-[var(--color-accent)]' : 'bg-[var(--color-surface-2)] border-[var(--color-line-strong)]'}`}
                             >
                                 <Upload className="w-4 h-4" />
                                 {t.common.upload}
                             </button>
-                            <p className="text-[12px] text-[var(--color-smoke-600)] mt-2 text-center">{tt.uploadHint}</p>
-                            <p className="text-[12px] text-[var(--color-smoke-600)] mt-1 text-center">{s.pasteHint}</p>
+                            <p className="text-[12px] text-[var(--color-ink-3)] mt-2 text-center">{tt.uploadHint}</p>
+                            <p className="text-[12px] text-[var(--color-ink-3)] mt-1 text-center">{s.pasteHint}</p>
                         </div>
 
                         {history.length > 0 && (
                             <div>
                                 <div className="flex items-center justify-between mb-2.5">
-                                    <span className="text-[11px] tracking-[0.22em] uppercase text-[var(--color-smoke-600)] font-semibold">
+                                    <span className="text-[12px] text-[var(--color-ink-3)] font-semibold">
                                         {tt.history}
                                     </span>
                                     <GhostButton tone="danger" onClick={() => setHistory([])}>
@@ -254,9 +253,8 @@ export default function ColorPickerPage() {
                                     {history.map((h, i) => (
                                         <motion.button
                                             key={`${h}-${i}`}
-                                            whileHover={{ scale: 1.1, y: -2 }}
                                             onClick={() => { setColor(h); void copy(h); }}
-                                            className="aspect-square rounded-lg border border-[var(--color-wine-100)] cursor-pointer"
+                                            className="aspect-square rounded-lg border border-[var(--color-line)] cursor-pointer"
                                             style={{ background: h }}
                                             title={h}
                                             aria-label={h}
@@ -275,7 +273,7 @@ export default function ColorPickerPage() {
                                 className="h-40 sm:h-48 transition-colors duration-300 flex items-end p-5"
                                 style={{ background: color, color: isLight(color) ? '#1c0d12' : '#faf6f3' }}
                             >
-                                <span className="text-3xl sm:text-4xl font-mono font-bold tracking-tight">{color}</span>
+                                <span className="text-3xl sm:text-4xl font-mono font-semibold">{color}</span>
                             </div>
                             <div className="p-5 space-y-3">
                                 <div className="grid grid-cols-2 gap-3">
@@ -292,7 +290,7 @@ export default function ColorPickerPage() {
                                 </div>
                                 <Link
                                     href="/color-tools"
-                                    className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[var(--color-wine-700)] hover:underline"
+                                    className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[var(--color-ink)] hover:underline"
                                 >
                                     {s.openConverter}
                                     <ArrowRight className="w-3.5 h-3.5" />
@@ -300,23 +298,23 @@ export default function ColorPickerPage() {
                             </div>
                         </ToolCard>
                     ) : (
-                        <ToolCard className="text-center py-12 text-[var(--color-smoke-600)]">
-                            <Pipette className="w-10 h-10 mx-auto mb-3 text-[var(--color-wine-300)]" />
+                        <ToolCard className="text-center py-12 text-[var(--color-ink-3)]">
+                            <Pipette className="w-10 h-10 mx-auto mb-3 text-[var(--color-ink-4)]" />
                             <p className="text-sm max-w-xs mx-auto">{s.emptyHint}</p>
                         </ToolCard>
                     )}
 
                     {imgUrl && (
                         <ToolCard className="p-0 overflow-hidden">
-                            <div className="px-5 py-3 border-b border-[var(--color-wine-100)] bg-[var(--color-wine-50)] inline-flex items-center gap-2 w-full">
-                                <ImageIcon className="w-3.5 h-3.5 text-[var(--color-wine-700)]" />
-                                <span className="text-[12.5px] font-semibold text-[var(--color-wine-700)]">{tt.uploadHint}</span>
+                            <div className="px-5 py-3 border-b border-[var(--color-line)] bg-[var(--color-surface-2)] inline-flex items-center gap-2 w-full">
+                                <ImageIcon className="w-3.5 h-3.5 text-[var(--color-ink)]" />
+                                <span className="text-[12.5px] font-semibold text-[var(--color-ink)]">{tt.uploadHint}</span>
                             </div>
                             <div className="max-h-[480px] overflow-auto">
                                 <canvas
                                     ref={canvasRef}
                                     onClick={onCanvasClick}
-                                    className="w-full h-auto cursor-crosshair bg-[var(--color-wine-50)]"
+                                    className="w-full h-auto cursor-crosshair bg-[var(--color-surface-2)]"
                                 />
                             </div>
                         </ToolCard>
@@ -331,13 +329,13 @@ function ValueChip({ label, value, onCopy, className = '' }: { label: string; va
     return (
         <button
             onClick={() => onCopy(value)}
-            className={`group flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[var(--color-wine-50)] border border-[var(--color-wine-100)] text-left hover:bg-[var(--color-wine-100)] transition-colors ${className}`}
+            className={`group flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)] text-left hover:bg-[var(--color-surface-3)] transition-colors ${className}`}
         >
             <div className="min-w-0">
-                <div className="text-[10px] tracking-[0.22em] uppercase text-[var(--color-smoke-600)] font-semibold">{label}</div>
-                <div className="text-[13px] font-mono text-[var(--color-wine-800)] truncate">{value}</div>
+                <div className="text-[12px] text-[var(--color-ink-3)] font-semibold">{label}</div>
+                <div className="text-[13px] font-mono text-[var(--color-ink-2)] truncate">{value}</div>
             </div>
-            <Copy className="w-3.5 h-3.5 text-[var(--color-wine-700)] opacity-50 group-hover:opacity-100 shrink-0" />
+            <Copy className="w-3.5 h-3.5 text-[var(--color-ink)] opacity-50 group-hover:opacity-100 shrink-0" />
         </button>
     );
 }

@@ -135,13 +135,13 @@ export default function ColorToolsPage() {
             stopPos: 'Position (%) of stop',
         };
     const [tab, setTab] = useState<Tab>('convert');
-    const [hex, setHex] = useState('#552834');
+    const [hex, setHex] = useState('#0F6B4F');
     // While the user edits the HSL fields, hold their exact values so rounding
     // in hsl→rgb→hex→hsl round-trips doesn't snap the inputs (e.g. S/H on grays).
     const [hslOverride, setHslOverride] = useState<{ h: number; s: number; l: number } | null>(null);
     const [stops, setStops] = useState<Stop[]>([
-        { id: 'stop-a', color: '#F7F4F4', pos: 0 },
-        { id: 'stop-b', color: '#552834', pos: 100 },
+        { id: 'stop-a', color: '#F4DC6B', pos: 0 },
+        { id: 'stop-b', color: '#0F6B4F', pos: 100 },
     ]);
     const [type, setType] = useState<'linear' | 'radial' | 'conic'>('linear');
     const [angle, setAngle] = useState(135);
@@ -239,7 +239,6 @@ export default function ColorToolsPage() {
             icon={<Palette className="w-6 h-6" strokeWidth={2.1} />}
             title={tt.title}
             subtitle={tt.subtitle}
-            kicker="Color"
             width="wide"
         >
             <div className="flex justify-center mb-6">
@@ -273,7 +272,7 @@ export default function ColorToolsPage() {
                                     onClick={pickFromScreen}
                                     aria-label={s.eyedropper}
                                     title={s.eyedropper}
-                                    className="w-14 h-14 rounded-xl border-[3px] border-white/80 bg-white/85 text-[var(--color-wine-700)] flex items-center justify-center hover:bg-white transition-colors"
+                                    className="w-14 h-14 rounded-xl border-[3px] border-white/80 bg-white/85 text-[var(--color-ink)] flex items-center justify-center hover:bg-white transition-colors"
                                 >
                                     <Pipette className="w-5 h-5" />
                                 </button>
@@ -292,7 +291,7 @@ export default function ColorToolsPage() {
                         <div className="grid grid-cols-3 gap-3 mb-5">
                             {(['r', 'g', 'b'] as const).map((k) => (
                                 <div key={k}>
-                                    <label className="text-[11px] uppercase tracking-wider text-[var(--color-smoke-600)] font-semibold block mb-1.5">{k.toUpperCase()}</label>
+                                    <label className="text-[12px] text-[var(--color-ink-3)] font-semibold block mb-1.5">{k.toUpperCase()}</label>
                                     <input
                                         type="number"
                                         min={0}
@@ -304,7 +303,7 @@ export default function ColorToolsPage() {
                                             applyHex(rgbToHex(next.r, next.g, next.b));
                                         }}
                                         aria-label={`RGB ${k.toUpperCase()}`}
-                                        className="w-full h-11 px-3 rounded-2xl bg-white border-[1.5px] border-[var(--color-wine-100)] text-[14px] text-[var(--color-wine-800)] focus:outline-none focus:border-[var(--color-wine-600)] focus:ring-4 focus:ring-[var(--color-wine-100)] font-mono"
+                                        className="w-full h-11 px-3 rounded-2xl bg-white border-[1.5px] border-[var(--color-line)] text-[14px] text-[var(--color-ink-2)] focus:border-[var(--color-accent)] font-mono"
                                     />
                                 </div>
                             ))}
@@ -318,7 +317,7 @@ export default function ColorToolsPage() {
                                 { k: 'l', label: 'L%', max: 100 },
                             ] as const).map((cfg) => (
                                 <div key={cfg.k}>
-                                    <label className="text-[11px] uppercase tracking-wider text-[var(--color-smoke-600)] font-semibold block mb-1.5">{cfg.label}</label>
+                                    <label className="text-[12px] text-[var(--color-ink-3)] font-semibold block mb-1.5">{cfg.label}</label>
                                     <input
                                         type="number"
                                         min={0}
@@ -332,7 +331,7 @@ export default function ColorToolsPage() {
                                             setHex(rgbToHex(r.r, r.g, r.b));
                                         }}
                                         aria-label={`HSL ${cfg.label}`}
-                                        className="w-full h-11 px-3 rounded-2xl bg-white border-[1.5px] border-[var(--color-wine-100)] text-[14px] text-[var(--color-wine-800)] focus:outline-none focus:border-[var(--color-wine-600)] focus:ring-4 focus:ring-[var(--color-wine-100)] font-mono"
+                                        className="w-full h-11 px-3 rounded-2xl bg-white border-[1.5px] border-[var(--color-line)] text-[14px] text-[var(--color-ink-2)] focus:border-[var(--color-accent)] font-mono"
                                     />
                                 </div>
                             ))}
@@ -343,21 +342,21 @@ export default function ColorToolsPage() {
                 <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-6">
                     <ToolCard className="p-0 overflow-hidden">
                         <div
-                            className="h-72 sm:h-96 transition-all"
+                            className="h-72 sm:h-96 transition-colors"
                             style={{ background: css }}
                         />
                         <div className="p-5">
                             <div className="flex items-center justify-between mb-2">
-                                <span className="text-[11px] tracking-[0.22em] uppercase text-[var(--color-smoke-600)] font-semibold">CSS</span>
+                                <span className="text-[12px] text-[var(--color-ink-3)] font-semibold">CSS</span>
                                 <button
                                     onClick={() => copy(`background: ${css};`)}
-                                    className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[var(--color-wine-700)] hover:text-[var(--color-wine-600)]"
+                                    className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[var(--color-ink)] hover:text-[var(--color-accent-deep)]"
                                 >
                                     <Copy className="w-3.5 h-3.5" />
                                     {tt.copyCss}
                                 </button>
                             </div>
-                            <code className="block bg-[var(--color-wine-50)] border border-[var(--color-wine-100)] rounded-xl p-3 text-[12.5px] font-mono text-[var(--color-wine-800)] break-all">
+                            <code className="block bg-[var(--color-surface-2)] border border-[var(--color-line)] rounded-xl p-3 text-[12.5px] font-mono text-[var(--color-ink-2)] break-all">
                                 background: {css};
                             </code>
                         </div>
@@ -387,7 +386,7 @@ export default function ColorToolsPage() {
                                         value={angle}
                                         onChange={(e) => setAngle(parseInt(e.target.value))}
                                         aria-label={tt.angle}
-                                        className="w-full h-2 bg-[var(--color-wine-100)] rounded-full appearance-none cursor-pointer accent-[var(--color-wine-700)] mt-3"
+                                        className="w-full h-2 bg-[var(--color-surface-3)] rounded-full appearance-none cursor-pointer accent-[var(--color-accent)] mt-3"
                                     />
                                 </div>
                             )}
@@ -395,7 +394,7 @@ export default function ColorToolsPage() {
 
                         <div className="space-y-2 mb-4">
                             {stops.map((stop, i) => (
-                                <div key={stop.id} className="flex items-center gap-2 p-2 rounded-xl bg-[var(--color-wine-50)] border border-[var(--color-wine-100)]">
+                                <div key={stop.id} className="flex items-center gap-2 p-2 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)]">
                                     <input
                                         type="color"
                                         value={stop.color}
@@ -406,7 +405,7 @@ export default function ColorToolsPage() {
                                         }}
                                         aria-label={`${s.stopColor} ${i + 1}`}
                                         title={s.pickColor}
-                                        className="w-10 h-10 rounded-lg cursor-pointer border border-[var(--color-wine-200)] p-0.5 bg-white"
+                                        className="w-10 h-10 rounded-lg cursor-pointer border border-[var(--color-line-strong)] p-0.5 bg-white"
                                     />
                                     <HexField
                                         value={stop.color}
@@ -426,15 +425,15 @@ export default function ColorToolsPage() {
                                             setStops(next);
                                         }}
                                         aria-label={`${s.stopPos} ${i + 1}`}
-                                        className="w-16 h-10 px-2 rounded-lg bg-white border border-[var(--color-wine-200)] text-[13px] font-mono text-[var(--color-wine-800)] text-center focus:outline-none focus:border-[var(--color-wine-600)]"
+                                        className="w-16 h-10 px-2 rounded-lg bg-white border border-[var(--color-line-strong)] text-[13px] font-mono text-[var(--color-ink-2)] text-center focus:border-[var(--color-accent)]"
                                     />
-                                    <span className="text-[12px] text-[var(--color-smoke-600)]">%</span>
+                                    <span className="text-[12px] text-[var(--color-ink-3)]">%</span>
                                     <button
                                         onClick={() => setStops((p) => p.filter((_, idx) => idx !== i))}
                                         disabled={stops.length <= 2}
                                         aria-label={`${tt.removeStop} ${i + 1}`}
                                         title={tt.removeStop}
-                                        className="p-1.5 text-[#a4364c] hover:bg-white rounded-lg disabled:opacity-30"
+                                        className="p-1.5 text-[var(--color-danger)] hover:bg-white rounded-lg disabled:opacity-30"
                                     >
                                         <Trash2 className="w-3.5 h-3.5" />
                                     </button>
@@ -479,9 +478,9 @@ function ValueRow({ label, value, onCopy, editable, onEdit }: {
     }, [value]);
 
     return (
-        <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[var(--color-wine-50)] border border-[var(--color-wine-100)]">
+        <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[var(--color-surface-2)] border border-[var(--color-line)]">
             <div className="flex items-baseline gap-3 min-w-0">
-                <span className="text-[10px] tracking-[0.22em] uppercase font-semibold text-[var(--color-smoke-600)] w-12 shrink-0">{label}</span>
+                <span className="text-[12px] font-semibold text-[var(--color-ink-3)] w-12 shrink-0">{label}</span>
                 {editable ? (
                     <input
                         ref={inputRef}
@@ -509,17 +508,17 @@ function ValueRow({ label, value, onCopy, editable, onEdit }: {
                         }}
                         aria-label={label}
                         spellCheck={false}
-                        className="bg-transparent text-[13px] font-mono text-[var(--color-wine-800)] focus:outline-none flex-1 min-w-0"
+                        className="bg-transparent text-[13px] font-mono text-[var(--color-ink-2)] flex-1 min-w-0"
                     />
                 ) : (
-                    <span className="text-[13px] font-mono text-[var(--color-wine-800)] truncate">{value}</span>
+                    <span className="text-[13px] font-mono text-[var(--color-ink-2)] truncate">{value}</span>
                 )}
             </div>
             <button
                 onClick={() => onCopy(value)}
                 aria-label={`${t.common.copy} ${label}`}
                 title={`${t.common.copy} ${label}`}
-                className="p-1.5 rounded-lg text-[var(--color-wine-700)] hover:bg-white shrink-0"
+                className="p-1.5 rounded-lg text-[var(--color-ink)] hover:bg-white shrink-0"
             >
                 <Copy className="w-3.5 h-3.5" />
             </button>
@@ -557,7 +556,7 @@ function HexField({ value, onCommit, ariaLabel }: {
             onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}
             aria-label={ariaLabel}
             spellCheck={false}
-            className="flex-1 min-w-0 h-10 px-3 rounded-lg bg-white border border-[var(--color-wine-200)] text-[13px] font-mono text-[var(--color-wine-800)] focus:outline-none focus:border-[var(--color-wine-600)]"
+            className="flex-1 min-w-0 h-10 px-3 rounded-lg bg-white border border-[var(--color-line-strong)] text-[13px] font-mono text-[var(--color-ink-2)] focus:border-[var(--color-accent)]"
         />
     );
 }

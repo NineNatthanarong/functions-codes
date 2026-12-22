@@ -68,9 +68,9 @@ export default function AudioEditor() {
 
         const wavesurfer = WaveSurfer.create({
             container,
-            waveColor: themeColor('--color-wine-300', '#9ca3af'),
-            progressColor: themeColor('--color-wine-700', '#14213d'),
-            cursorColor: themeColor('--color-wine-800', '#000000'),
+            waveColor: themeColor('--color-line-strong', '#87928b'),
+            progressColor: themeColor('--color-accent', '#0f6b4f'),
+            cursorColor: themeColor('--color-ink-2', '#000000'),
             barWidth: 2,
             barGap: 1,
             barRadius: 2,
@@ -179,7 +179,7 @@ export default function AudioEditor() {
         regionsPluginRef.current.addRegion({
             start,
             end: start + span,
-            color: 'color-mix(in srgb, var(--color-wine-700) 22%, transparent)',
+            color: 'color-mix(in srgb, var(--color-ink) 22%, transparent)',
             drag: true,
             resize: true,
         });
@@ -294,13 +294,12 @@ export default function AudioEditor() {
             icon={<Mic className="w-6 h-6" strokeWidth={2.1} />}
             title={tt.title}
             subtitle={tt.subtitle}
-            kicker="Audio"
             width="wide"
         >
             <ToolCard>
                 {!audioFile && (
                     <div
-                        className={`border-2 border-dashed rounded-2xl p-12 text-center cursor-pointer hover:border-[var(--color-wine-400)] hover:bg-[var(--color-wine-50)] transition-all ${isDragOver ? 'border-[var(--color-wine-400)] bg-[var(--color-wine-50)]' : 'border-[var(--color-wine-200)]'}`}
+                        className={`border-2 border-dashed rounded-2xl p-12 text-center cursor-pointer hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-2)] transition-colors ${isDragOver ? 'border-[var(--color-accent)] bg-[var(--color-surface-2)]' : 'border-[var(--color-line-strong)]'}`}
                         onClick={() => document.getElementById('audio-upload')?.click()}
                         onDragOver={(e) => { e.preventDefault(); setIsDragOver(true); }}
                         onDragLeave={() => setIsDragOver(false)}
@@ -313,26 +312,24 @@ export default function AudioEditor() {
                     >
                         <input id="audio-upload" type="file" accept="audio/*,.mp3,.wav,.ogg,.oga,.m4a,.aac,.flac,.opus,.weba" className="hidden" onChange={handleUpload} />
                         <motion.div
-                            animate={{ y: [0, -4, 0] }}
-                            transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-                            className="w-20 h-20 bg-[var(--color-wine-100)] rounded-2xl flex items-center justify-center mb-5 mx-auto text-[var(--color-wine-700)]"
+                            className="w-20 h-20 bg-[var(--color-surface-3)] rounded-2xl flex items-center justify-center mb-5 mx-auto text-[var(--color-ink)]"
                         >
                             <Upload className="w-8 h-8" />
                         </motion.div>
-                        <h3 className="text-lg font-semibold text-[var(--color-wine-700)] mb-1.5">{tt.uploadTitle}</h3>
-                        <p className="text-[var(--color-smoke-600)] text-sm">{tt.uploadHint}</p>
-                        <p className="text-[12px] text-[var(--color-smoke-600)]/80 mt-2">{tt.formats}</p>
+                        <h3 className="text-lg font-sans font-semibold text-[var(--color-ink)] mb-1.5">{tt.uploadTitle}</h3>
+                        <p className="text-[var(--color-ink-3)] text-sm">{tt.uploadHint}</p>
+                        <p className="text-[12px] text-[var(--color-ink-3)]/80 mt-2">{tt.formats}</p>
                     </div>
                 )}
 
                 {audioFile && (
                     <div className="space-y-6">
-                        <div className="flex items-center justify-between p-4 bg-[var(--color-wine-50)] rounded-2xl border border-[var(--color-wine-100)]">
+                        <div className="flex items-center justify-between p-4 bg-[var(--color-surface-2)] rounded-2xl border border-[var(--color-line)]">
                             <div className="flex items-center gap-3">
-                                <Music className="w-5 h-5 text-[var(--color-wine-700)]" />
+                                <Music className="w-5 h-5 text-[var(--color-ink)]" />
                                 <div>
-                                    <p className="font-semibold text-[var(--color-wine-700)] truncate max-w-[260px]">{audioFile.name}</p>
-                                    <p className="text-[12px] text-[var(--color-smoke-600)]">
+                                    <p className="font-semibold text-[var(--color-ink)] truncate max-w-[260px]">{audioFile.name}</p>
+                                    <p className="text-[12px] text-[var(--color-ink-3)]">
                                         {formatTime(duration)} · {(audioFile.size / 1024 / 1024).toFixed(2)} MB
                                     </p>
                                 </div>
@@ -341,22 +338,22 @@ export default function AudioEditor() {
                                 onClick={clearAudio}
                                 aria-label={s.removeFile}
                                 title={s.removeFile}
-                                className="p-2 text-[#a4364c] hover:bg-[#fbe3e7] rounded-xl transition-colors"
+                                className="p-2 text-[var(--color-danger)] hover:bg-[var(--color-danger-soft)] rounded-xl transition-colors"
                             >
                                 <Trash2 className="w-4 h-4" />
                             </button>
                         </div>
 
-                        <div className="bg-[var(--color-wine-50)] rounded-2xl p-6 border border-[var(--color-wine-100)]">
+                        <div className="bg-[var(--color-surface-2)] rounded-2xl p-6 border border-[var(--color-line)]">
                             <div className="relative min-h-[120px]">
                                 {isLoading && (
-                                    <div className="absolute inset-0 z-10 flex items-center justify-center bg-[var(--color-wine-50)]">
-                                        <div className="w-7 h-7 border-4 border-[var(--color-wine-700)] border-t-transparent rounded-full animate-spin" />
+                                    <div className="absolute inset-0 z-10 flex items-center justify-center bg-[var(--color-surface-2)]">
+                                        <div className="w-7 h-7 border-4 border-[var(--color-accent)] border-t-transparent rounded-full animate-spin" />
                                     </div>
                                 )}
                                 <div ref={waveformRef} />
                             </div>
-                            <div className="flex items-center justify-between mt-4 text-[12.5px] text-[var(--color-smoke-600)]">
+                            <div className="flex items-center justify-between mt-4 text-[12.5px] text-[var(--color-ink-3)]">
                                 <span className="font-mono">{formatTime(currentTime)}</span>
                                 <span className="font-mono">{formatTime(duration)}</span>
                             </div>
@@ -365,11 +362,10 @@ export default function AudioEditor() {
                         <div className="flex items-center justify-center">
                             <motion.button
                                 whileTap={{ scale: 0.92 }}
-                                whileHover={{ scale: 1.04 }}
                                 onClick={togglePlay}
                                 disabled={isLoading}
                                 aria-label={isPlaying ? s.pause : s.play}
-                                className="w-16 h-16 bg-[var(--color-wine-700)] text-[var(--color-cream)] rounded-full hover:bg-[var(--color-wine-600)] disabled:opacity-50 transition-colors flex items-center justify-center shadow-lift"
+                                className="w-16 h-16 bg-[var(--color-accent)] text-white rounded-full hover:bg-[var(--color-accent-deep)] disabled:opacity-50 transition-colors flex items-center justify-center shadow-lift"
                             >
                                 {isPlaying ? <Pause className="w-6 h-6" /> : <Play className="w-6 h-6 ml-1" />}
                             </motion.button>
@@ -377,13 +373,13 @@ export default function AudioEditor() {
 
                         {regionBounds && (
                             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-                                <span className="font-mono text-[12.5px] text-[var(--color-smoke-600)]">
+                                <span className="font-mono text-[12.5px] text-[var(--color-ink-3)]">
                                     {s.selection}: {formatTime(regionBounds.start)} – {formatTime(regionBounds.end)}
                                 </span>
                                 <button
                                     onClick={playSelection}
                                     disabled={isLoading}
-                                    className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[var(--color-wine-700)] hover:underline disabled:opacity-40 disabled:cursor-not-allowed"
+                                    className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[var(--color-ink)] hover:underline disabled:opacity-40 disabled:cursor-not-allowed"
                                 >
                                     <Play className="w-3.5 h-3.5" />
                                     {s.playSelection}
@@ -402,12 +398,12 @@ export default function AudioEditor() {
                             </PrimaryButton>
                         </div>
 
-                        <div className="bg-[var(--color-wine-50)] border border-[var(--color-wine-100)] rounded-2xl p-4 flex items-start gap-3">
-                            <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[var(--color-wine-700)] text-[var(--color-cream)] text-[11px] font-bold tracking-wider shrink-0">
+                        <div className="bg-[var(--color-surface-2)] border border-[var(--color-line)] rounded-2xl p-4 flex items-start gap-3">
+                            <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[var(--color-accent)] text-white text-[12px] font-semibold shrink-0">
                                 ?
                             </span>
-                            <div className="text-[13px] text-[var(--color-smoke-600)]">
-                                <p className="font-semibold text-[var(--color-wine-700)] mb-1">{tt.howTitle}</p>
+                            <div className="text-[13px] text-[var(--color-ink-3)]">
+                                <p className="font-semibold text-[var(--color-ink)] mb-1">{tt.howTitle}</p>
                                 <p className="leading-relaxed">{tt.howBody}</p>
                             </div>
                         </div>

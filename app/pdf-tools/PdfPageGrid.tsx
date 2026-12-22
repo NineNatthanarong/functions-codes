@@ -146,14 +146,14 @@ export default function PdfPageGrid({
                             className={cn(
                                 'absolute left-1.5 top-1.5 min-w-7 h-7 px-1.5 inline-flex items-center justify-center text-[12px] font-semibold tabular-nums',
                                 sel
-                                    ? 'bg-[var(--color-accent)] text-[var(--color-ink-2)]'
-                                    : 'bg-[var(--color-tower)] text-white'
+                                    ? 'bg-[var(--color-accent)] text-white'
+                                    : 'bg-[var(--color-ink)] text-white'
                             )}
                         >
                             {idx + 1}
                         </span>
                         {sel && (
-                            <span className="absolute right-1.5 top-1.5 w-7 h-7 inline-flex items-center justify-center bg-[var(--color-accent)] text-[var(--color-ink-2)]">
+                            <span className="absolute right-1.5 top-1.5 w-7 h-7 inline-flex items-center justify-center bg-[var(--color-accent)] text-white">
                                 <Check className="w-3.5 h-3.5" strokeWidth={2.6} />
                             </span>
                         )}

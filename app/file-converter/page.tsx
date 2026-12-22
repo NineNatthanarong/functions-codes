@@ -11,7 +11,7 @@ import ToolShell from '@/components/ToolShell';
 const ConversionList = dynamic(() => import('./components/ConversionList'), {
     ssr: false,
     loading: () => (
-        <div className="w-full h-32 flex items-center justify-center text-[var(--color-smoke-600)]">
+        <div className="w-full h-32 flex items-center justify-center text-[var(--color-ink-3)]">
             ...
         </div>
     ),
@@ -48,7 +48,6 @@ export default function FileConverterPage() {
             icon={<FileText className="w-6 h-6" strokeWidth={2.1} />}
             title={tt.title}
             subtitle={tt.subtitle}
-            kicker={t.tools['file-converter'].title}
             width="wide"
         >
             {files.length === 0 ? (

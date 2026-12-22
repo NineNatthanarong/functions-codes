@@ -85,12 +85,11 @@ export default function UnitConverter() {
             icon={<Minimize2 className="w-6 h-6" strokeWidth={2.1} />}
             title={tt.title}
             subtitle={tt.subtitle}
-            kicker="CSS"
             width="wide"
         >
             <div className="space-y-6">
                 <ToolCard className="max-w-sm mx-auto text-center">
-                    <label htmlFor="base-size-input" className="block text-[12.5px] font-semibold tracking-wide text-[var(--color-wine-700)] mb-3">
+                    <label htmlFor="base-size-input" className="block text-[12.5px] font-semibold text-[var(--color-ink)] mb-3">
                         {tt.baseLabel}
                     </label>
                     <div className="flex items-center justify-center gap-2">
@@ -100,22 +99,22 @@ export default function UnitConverter() {
                             min={1}
                             value={baseSize}
                             onChange={(e) => handleBaseChange(e.target.value)}
-                            className="w-28 h-12 px-3 text-center rounded-2xl border-[1.5px] border-[var(--color-wine-100)] bg-[var(--color-wine-50)] focus:outline-none focus:border-[var(--color-wine-600)] focus:ring-4 focus:ring-[var(--color-wine-100)] font-mono text-lg text-[var(--color-wine-800)]"
+                            className="w-28 h-12 px-3 text-center rounded-2xl border-[1.5px] border-[var(--color-line)] bg-[var(--color-surface-2)] focus:border-[var(--color-accent)] font-mono text-lg text-[var(--color-ink-2)]"
                         />
-                        <span className="text-[var(--color-smoke-600)] text-sm">px</span>
+                        <span className="text-[var(--color-ink-3)] text-sm">px</span>
                     </div>
                     {!baseValid && (
-                        <p className="mt-2 text-[12px] font-medium text-[#a4364c]">{s.baseHint}</p>
+                        <p className="mt-2 text-[12px] font-medium text-[var(--color-danger)]">{s.baseHint}</p>
                     )}
                     <div className="mt-3 flex items-center justify-center gap-2">
                         {BASE_PRESETS.map((n) => (
                             <button
                                 key={n}
                                 onClick={() => handleBaseChange(String(n))}
-                                className={`px-3 py-1 rounded-full text-[12.5px] font-semibold border-[1.5px] transition-colors ${
+                                className={`px-3 py-1 rounded-lg text-[12.5px] font-semibold border-[1.5px] transition-colors ${
                                     baseValid && baseNum === n
-                                        ? 'border-[var(--color-wine-600)] bg-[var(--color-wine-600)] text-white'
-                                        : 'border-[var(--color-wine-100)] text-[var(--color-wine-700)] hover:bg-[var(--color-wine-100)]'
+                                        ? 'border-[var(--color-accent)] bg-[var(--color-accent)] text-white'
+                                        : 'border-[var(--color-line)] text-[var(--color-ink)] hover:bg-[var(--color-surface-3)]'
                                 }`}
                             >
                                 {n}px
@@ -125,7 +124,7 @@ export default function UnitConverter() {
                             onClick={reset}
                             aria-label={s.reset}
                             title={s.reset}
-                            className="p-1.5 rounded-full border-[1.5px] border-[var(--color-wine-100)] text-[var(--color-wine-700)] hover:bg-[var(--color-wine-100)] transition-colors"
+                            className="p-1.5 rounded-full border-[1.5px] border-[var(--color-line)] text-[var(--color-ink)] hover:bg-[var(--color-surface-3)] transition-colors"
                         >
                             <RotateCcw className="w-3.5 h-3.5" />
                         </button>
@@ -153,11 +152,9 @@ function NumberCard({ label, unit, value, step, min, copyText, copyDisabled, onC
 }) {
     return (
         <motion.div
-            whileHover={{ y: -2 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-            className="bg-white rounded-3xl p-7 border-[1.5px] border-[var(--color-wine-100)] shadow-soft flex flex-col items-center gap-4"
+            className="bg-white rounded-3xl p-7 border-[1.5px] border-[var(--color-line)] shadow-soft flex flex-col items-center gap-4"
         >
-            <label className="text-base font-semibold text-[var(--color-wine-700)]">{label}</label>
+            <label className="text-base font-semibold text-[var(--color-ink)]">{label}</label>
             <div className="relative w-full max-w-[200px]">
                 <input
                     type="number"
@@ -166,14 +163,14 @@ function NumberCard({ label, unit, value, step, min, copyText, copyDisabled, onC
                     min={min}
                     aria-label={label}
                     onChange={(e) => onChange(e.target.value)}
-                    className="w-full px-4 py-3 text-2xl text-center font-bold text-[var(--color-wine-800)] rounded-2xl border-[1.5px] border-[var(--color-wine-100)] focus:outline-none focus:border-[var(--color-wine-600)] focus:ring-4 focus:ring-[var(--color-wine-100)] transition-all"
+                    className="w-full px-4 py-3 text-2xl text-center font-semibold text-[var(--color-ink-2)] rounded-2xl border-[1.5px] border-[var(--color-line)] focus:border-[var(--color-accent)] transition-colors"
                 />
-                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[var(--color-smoke-600)] text-sm font-medium">{unit}</span>
+                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[var(--color-ink-3)] text-sm font-medium">{unit}</span>
             </div>
             <button
                 onClick={onCopy}
                 disabled={copyDisabled}
-                className="text-[12.5px] text-[var(--color-wine-600)] hover:text-[var(--color-wine-700)] font-semibold inline-flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
+                className="text-[12.5px] text-[var(--color-ink-3)] hover:text-[var(--color-accent-deep)] font-semibold inline-flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
             >
                 <Copy className="w-3.5 h-3.5" />
                 {copyText}
@@ -184,11 +181,11 @@ function NumberCard({ label, unit, value, step, min, copyText, copyDisabled, onC
 
 function ReadOnlyCard({ label, value, unit, copyLabel, onCopy }: { label: string; value: string; unit: string; copyLabel: string; onCopy: () => void }) {
     return (
-        <div className="bg-[var(--color-wine-50)] rounded-3xl p-6 border-[1.5px] border-[var(--color-wine-100)] flex items-center justify-between">
+        <div className="bg-[var(--color-surface-2)] rounded-3xl p-6 border-[1.5px] border-[var(--color-line)] flex items-center justify-between">
             <div>
-                <p className="text-[12px] tracking-[0.18em] uppercase font-semibold text-[var(--color-smoke-600)] mb-1">{label}</p>
-                <p className="text-2xl font-bold text-[var(--color-wine-800)]">
-                    {value}<span className="text-base font-normal text-[var(--color-smoke-600)] ml-1">{unit}</span>
+                <p className="text-[12px] font-semibold text-[var(--color-ink-3)] mb-1">{label}</p>
+                <p className="text-2xl font-semibold text-[var(--color-ink-2)]">
+                    {value}<span className="text-base font-normal text-[var(--color-ink-3)] ml-1">{unit}</span>
                 </p>
             </div>
             <motion.button
@@ -196,9 +193,9 @@ function ReadOnlyCard({ label, value, unit, copyLabel, onCopy }: { label: string
                 onClick={onCopy}
                 aria-label={`${copyLabel} ${label}`}
                 title={`${copyLabel} ${label}`}
-                className="p-2.5 bg-white rounded-xl border border-[var(--color-wine-100)] hover:bg-[var(--color-wine-100)] transition-colors"
+                className="p-2.5 bg-white rounded-xl border border-[var(--color-line)] hover:bg-[var(--color-surface-3)] transition-colors"
             >
-                <Copy className="w-4 h-4 text-[var(--color-wine-700)]" />
+                <Copy className="w-4 h-4 text-[var(--color-ink)]" />
             </motion.button>
         </div>
     );

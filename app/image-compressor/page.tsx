@@ -197,13 +197,12 @@ export default function ImageCompressor() {
             icon={<ImageIcon className="w-6 h-6" strokeWidth={2.1} />}
             title={tt.title}
             subtitle={tt.subtitle}
-            kicker={t.tools['image-compressor'].title}
             width="xwide"
         >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <div className="lg:col-span-4 order-2 lg:order-1">
                     <ToolCard>
-                        <h2 className="text-base font-semibold text-[var(--color-wine-700)] mb-5 inline-flex items-center gap-2">
+                        <h2 className="text-base font-sans font-semibold text-[var(--color-ink)] mb-5 inline-flex items-center gap-2">
                             <Settings2 className="w-4 h-4" />
                             {tt.settings}
                         </h2>
@@ -255,10 +254,10 @@ export default function ImageCompressor() {
                                     if (!e.currentTarget.contains(e.relatedTarget as Node)) setIsDragging(false);
                                 }}
                                 onDrop={() => setIsDragging(false)}
-                                className={`h-full border-2 border-dashed rounded-2xl flex flex-col items-center justify-center text-center p-12 cursor-pointer transition-all focus-within:border-[var(--color-wine-400)] focus-within:bg-[var(--color-wine-50)] ${
+                                className={`h-full border-2 border-dashed rounded-2xl flex flex-col items-center justify-center text-center p-12 cursor-pointer transition-colors focus-within:border-[var(--color-accent)] focus-within:bg-[var(--color-surface-2)] ${
                                     isDragging
-                                        ? 'border-[var(--color-wine-400)] bg-[var(--color-wine-50)]'
-                                        : 'border-[var(--color-wine-200)] hover:border-[var(--color-wine-400)] hover:bg-[var(--color-wine-50)]'
+                                        ? 'border-[var(--color-accent)] bg-[var(--color-surface-2)]'
+                                        : 'border-[var(--color-line-strong)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-2)]'
                                 }`}
                             >
                                 <input
@@ -269,27 +268,25 @@ export default function ImageCompressor() {
                                     onChange={handleUpload}
                                 />
                                 <motion.div
-                                    animate={{ y: [0, -4, 0] }}
-                                    transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-                                    className="w-20 h-20 bg-[var(--color-wine-100)] rounded-2xl flex items-center justify-center mb-5 text-[var(--color-wine-700)]"
+                                    className="w-20 h-20 bg-[var(--color-surface-3)] rounded-2xl flex items-center justify-center mb-5 text-[var(--color-ink)]"
                                 >
                                     <Upload className="w-8 h-8" />
                                 </motion.div>
-                                <h3 className="text-lg font-semibold text-[var(--color-wine-700)] mb-1.5">{tt.uploadTitle}</h3>
-                                <p className="text-[var(--color-smoke-600)] text-sm">{tt.uploadHint}</p>
-                                <p className="text-[var(--color-smoke-600)] text-[12.5px] mt-1">{s.pasteHint}</p>
+                                <h3 className="text-lg font-sans font-semibold text-[var(--color-ink)] mb-1.5">{tt.uploadTitle}</h3>
+                                <p className="text-[var(--color-ink-3)] text-sm">{tt.uploadHint}</p>
+                                <p className="text-[var(--color-ink-3)] text-[12.5px] mt-1">{s.pasteHint}</p>
                             </label>
                         ) : (
                             <div className="space-y-7">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div className="space-y-3">
                                         <div className="flex items-center justify-between">
-                                            <h3 className="font-semibold text-[var(--color-wine-700)]">{tt.original}</h3>
-                                            <span className="text-[12.5px] text-[var(--color-smoke-600)]">
+                                            <h3 className="font-sans font-semibold text-[var(--color-ink)]">{tt.original}</h3>
+                                            <span className="text-[12.5px] text-[var(--color-ink-3)]">
                                                 {dims ? `${dims.w}×${dims.h} · ` : ''}{formatSize(originalImage.size)}
                                             </span>
                                         </div>
-                                        <div className="relative aspect-video bg-[var(--color-wine-50)] rounded-2xl overflow-hidden border border-[var(--color-wine-100)]">
+                                        <div className="relative aspect-video bg-[var(--color-surface-2)] rounded-2xl overflow-hidden border border-[var(--color-line)]">
                                             {originalUrl && (
                                                 <Image src={originalUrl} alt="orig" fill className="object-contain" unoptimized />
                                             )}
@@ -297,28 +294,28 @@ export default function ImageCompressor() {
                                     </div>
                                     <div className="space-y-3">
                                         <div className="flex items-center justify-between">
-                                            <h3 className="font-semibold text-[var(--color-wine-700)]">{tt.compressed}</h3>
+                                            <h3 className="font-sans font-semibold text-[var(--color-ink)]">{tt.compressed}</h3>
                                             {compressedImage && (
-                                                <span className="text-[12.5px] font-semibold text-[#3d6a4a] inline-flex items-center gap-2">
+                                                <span className="text-[12.5px] font-semibold text-[var(--color-success)] inline-flex items-center gap-2">
                                                     {formatSize(compressedImage.size)}
                                                     {savings > 0 ? (
-                                                        <span className="text-[11px] bg-[#dbe8d3] text-[#2c4a26] px-2 py-0.5 rounded-full">
+                                                        <span className="text-[12px] bg-[var(--color-success-soft)] text-[var(--color-success)] px-2 py-0.5 rounded-lg">
                                                             −{savings}%
                                                         </span>
                                                     ) : (
-                                                        <span className="text-[11px] bg-[var(--color-wine-50)] text-[var(--color-smoke-600)] px-2 py-0.5 rounded-full">
+                                                        <span className="text-[12px] bg-[var(--color-surface-2)] text-[var(--color-ink-3)] px-2 py-0.5 rounded-lg">
                                                             {s.noSavings}
                                                         </span>
                                                     )}
                                                 </span>
                                             )}
                                         </div>
-                                        <div className="relative aspect-video bg-[var(--color-wine-50)] rounded-2xl overflow-hidden border border-[var(--color-wine-100)] flex items-center justify-center">
+                                        <div className="relative aspect-video bg-[var(--color-surface-2)] rounded-2xl overflow-hidden border border-[var(--color-line)] flex items-center justify-center">
                                             {compressedUrl ? (
                                                 <Image src={compressedUrl} alt="comp" fill className="object-contain" unoptimized />
                                             ) : (
-                                                <div className="text-[var(--color-smoke-600)] text-center">
-                                                    <ImageIcon className={`w-10 h-10 mx-auto mb-2 text-[var(--color-wine-300)] ${isCompressing ? 'animate-pulse' : ''}`} />
+                                                <div className="text-[var(--color-ink-3)] text-center">
+                                                    <ImageIcon className={`w-10 h-10 mx-auto mb-2 text-[var(--color-ink-4)] ${isCompressing ? 'animate-pulse' : ''}`} />
                                                     <p className="text-[12.5px]">
                                                         {isCompressing
                                                             ? `${tt.compressing} ${progress > 0 ? `${Math.min(100, Math.round(progress))}%` : ''}`
@@ -333,7 +330,7 @@ export default function ImageCompressor() {
                                 <div className="flex gap-3">
                                     <button
                                         onClick={reset}
-                                        className="flex-1 py-3.5 rounded-2xl bg-[var(--color-wine-50)] border-[1.5px] border-[var(--color-wine-100)] text-[var(--color-wine-700)] font-semibold text-[14px] hover:bg-[var(--color-wine-100)] transition-colors"
+                                        className="flex-1 py-3.5 rounded-2xl bg-[var(--color-surface-2)] border-[1.5px] border-[var(--color-line)] text-[var(--color-ink)] font-semibold text-[14px] hover:bg-[var(--color-surface-3)] transition-colors"
                                     >
                                         {t.common.reset}
                                     </button>

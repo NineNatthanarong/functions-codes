@@ -137,7 +137,6 @@ export default function RandomPickerPage() {
             icon={<Shuffle className="w-6 h-6" strokeWidth={2.1} />}
             title={tt.title}
             subtitle={tt.subtitle}
-            kicker="Random"
             width="wide"
         >
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -153,16 +152,16 @@ export default function RandomPickerPage() {
                             }
                         }}
                         placeholder={tt.listPlaceholder}
-                        className="w-full h-80 p-4 rounded-2xl border-[1.5px] border-[var(--color-wine-100)] focus:outline-none focus:border-[var(--color-wine-600)] focus:ring-4 focus:ring-[var(--color-wine-100)] transition-all resize-none font-mono text-[14px] bg-white text-[var(--color-wine-800)] placeholder:text-[var(--color-smoke-600)]/60"
+                        className="w-full h-80 p-4 rounded-2xl border-[1.5px] border-[var(--color-line)] focus:border-[var(--color-accent)] transition-colors resize-none text-[14px] bg-white text-[var(--color-ink-2)] placeholder:text-[var(--color-ink-3)]/60"
                     />
 
                     <div className="mt-4 flex items-center justify-between gap-4">
-                        <label className="inline-flex items-center gap-2 text-[13px] text-[var(--color-wine-700)] cursor-pointer">
+                        <label className="inline-flex items-center gap-2 text-[13px] text-[var(--color-ink)] cursor-pointer">
                             <input
                                 type="checkbox"
                                 checked={noRepeat}
                                 onChange={(e) => setNoRepeat(e.target.checked)}
-                                className="w-4 h-4 accent-[var(--color-wine-700)]"
+                                className="w-4 h-4 accent-[var(--color-accent)]"
                             />
                             {tt.noRepeat}
                         </label>
@@ -182,7 +181,7 @@ export default function RandomPickerPage() {
                 </ToolCard>
 
                 <ToolCard className="flex flex-col items-center justify-center text-center min-h-[420px]">
-                    <span className="inline-flex items-center gap-2 text-[11px] tracking-[0.22em] uppercase text-[var(--color-wine-600)] font-semibold">
+                    <span className="inline-flex items-center gap-2 text-[12px] text-[var(--color-ink-3)] font-semibold">
                         <Sparkles className="w-3.5 h-3.5" />
                         {tt.winnerLabel}
                     </span>
@@ -196,7 +195,7 @@ export default function RandomPickerPage() {
                                     animate={{ opacity: 1, scale: 1, y: 0 }}
                                     exit={{ opacity: 0, scale: 0.92, y: 6 }}
                                     transition={{ duration: 0.1 }}
-                                    className="text-3xl sm:text-4xl font-semibold text-[var(--color-wine-700)] break-words max-w-full"
+                                    className="text-3xl sm:text-4xl font-semibold text-[var(--color-ink)] break-words max-w-full"
                                 >
                                     {tickItem}
                                 </motion.div>
@@ -210,8 +209,8 @@ export default function RandomPickerPage() {
                                     className="flex items-center justify-center gap-2 max-w-full"
                                 >
                                     <span className="relative inline-block min-w-0">
-                                        <span aria-hidden className="absolute inset-x-0 -bottom-1 h-3 bg-[var(--color-wine-200)]/70 rounded-sm" />
-                                        <span className="relative text-3xl sm:text-4xl font-bold text-[var(--color-wine-700)] break-words px-2">
+                                        <span aria-hidden className="absolute inset-x-0 -bottom-1 h-3 bg-[var(--color-line-strong)]/70 rounded-sm" />
+                                        <span className="relative text-3xl sm:text-4xl font-semibold text-[var(--color-ink)] break-words px-2">
                                             {winner}
                                         </span>
                                     </span>
@@ -220,7 +219,7 @@ export default function RandomPickerPage() {
                                         onClick={copyWinner}
                                         aria-label={copied ? s.copied : s.copyWinner}
                                         title={copied ? s.copied : s.copyWinner}
-                                        className="shrink-0 p-2 rounded-lg text-[var(--color-smoke-600)] hover:text-[var(--color-wine-700)] hover:bg-[var(--color-wine-50)] transition-colors"
+                                        className="shrink-0 p-2 rounded-lg text-[var(--color-ink-3)] hover:text-[var(--color-accent-deep)] hover:bg-[var(--color-surface-2)] transition-colors"
                                     >
                                         {copied
                                             ? <Check className="w-4 h-4 text-emerald-600" />
@@ -229,7 +228,7 @@ export default function RandomPickerPage() {
                                 </motion.div>
                             )}
                             {!picking && !winner && (
-                                <p className="text-[var(--color-smoke-600)] text-sm">
+                                <p className="text-[var(--color-ink-3)] text-sm">
                                     {items.length < 2 ? tt.emptyHint : '—'}
                                 </p>
                             )}
@@ -242,12 +241,12 @@ export default function RandomPickerPage() {
                     </PrimaryButton>
 
                     {exhausted && !picking && (
-                        <p className="mt-3 text-[13px] text-[var(--color-smoke-600)]">
+                        <p className="mt-3 text-[13px] text-[var(--color-ink-3)]">
                             {s.exhausted}{' '}
                             <button
                                 type="button"
                                 onClick={resetAll}
-                                className="underline underline-offset-2 font-medium text-[var(--color-wine-700)] hover:text-[var(--color-wine-800)]"
+                                className="underline underline-offset-2 font-medium text-[var(--color-ink)] hover:text-[var(--color-accent-deep)]"
                             >
                                 {s.newRound}
                             </button>
@@ -257,14 +256,14 @@ export default function RandomPickerPage() {
                     {history.length > 0 && (
                         <div className="mt-8 w-full">
                             <div className="flex items-center justify-between mb-3">
-                                <span className="text-[11px] tracking-[0.22em] uppercase text-[var(--color-smoke-600)] font-semibold">
+                                <span className="text-[12px] text-[var(--color-ink-3)] font-semibold">
                                     {tt.history}
                                 </span>
                                 <button
                                     onClick={() => setHistory([])}
                                     aria-label={s.clearHistory}
                                     title={s.clearHistory}
-                                    className="inline-flex items-center gap-1 p-1 rounded text-[12px] text-[var(--color-smoke-600)] hover:text-[var(--color-wine-700)] transition-colors"
+                                    className="inline-flex items-center gap-1 p-1 rounded text-[12px] text-[var(--color-ink-3)] hover:text-[var(--color-accent-deep)] transition-colors"
                                 >
                                     <Trash2 className="w-3 h-3" />
                                 </button>
@@ -273,9 +272,9 @@ export default function RandomPickerPage() {
                                 {history.slice(0, HISTORY_DISPLAY_LIMIT).map((h, i) => (
                                     <span
                                         key={i}
-                                        className="px-3 py-1 rounded-full bg-[var(--color-wine-50)] border border-[var(--color-wine-100)] text-[12px] text-[var(--color-wine-700)] font-medium"
+                                        className="px-3 py-1 rounded-lg bg-[var(--color-surface-2)] border border-[var(--color-line)] text-[12px] text-[var(--color-ink)] font-medium"
                                     >
-                                        <span className="text-[var(--color-smoke-600)]">{history.length - i}.</span> {h}
+                                        <span className="text-[var(--color-ink-3)]">{history.length - i}.</span> {h}
                                     </span>
                                 ))}
                             </div>

@@ -27,7 +27,6 @@ type PresetKey = (typeof PRESETS)[number]['key'];
 
 const STRINGS = {
     th: {
-        kicker: 'Regex',
         title: 'ทดสอบ Regex',
         subtitle:
             'เขียนแพทเทิร์น regex แล้วเห็นผลทันทีขณะพิมพ์ — วางข้อความตัวอย่าง ดู match ที่ไฮไลต์ กลุ่มที่จับได้ (capture groups) และลองแทนที่ข้อความ ทำงานในเบราว์เซอร์ 100% ไม่ส่งข้อมูลไปไหน',
@@ -82,7 +81,6 @@ const STRINGS = {
         } as Record<Flag, string>,
     },
     en: {
-        kicker: 'Regex',
         title: 'Regex Tester',
         subtitle:
             'Craft a regex and see results live as you type — paste sample text, watch matches get highlighted, inspect capture groups, and try replacements. Runs 100% in your browser, nothing leaves your device.',
@@ -233,7 +231,7 @@ type Segment = { key: number; text: string; hl: number | null };
 function SectionHead({ icon, label, right }: { icon: ReactNode; label: string; right?: ReactNode }) {
     return (
         <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
-            <span className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.04em] uppercase text-[var(--color-ink-2)]">
+            <span className="inline-flex items-center gap-2 text-[12px] font-semibold text-[var(--color-ink-2)]">
                 <span className="text-[var(--color-accent-deep)]">{icon}</span>
                 {label}
             </span>
@@ -349,7 +347,7 @@ export default function RegexTester() {
         outcome.status === 'ok' && deb.text ? (
             <span
                 className={cn(
-                    'inline-flex items-center px-3 py-1 rounded-full text-[12px] font-semibold tracking-[-0.01em]',
+                    'inline-flex items-center px-3 py-1 rounded-lg text-[12px] font-semibold',
                     outcome.matches.length > 0
                         ? 'bg-[var(--color-accent-soft)] text-[var(--color-ink-2)]'
                         : 'bg-[var(--color-surface-2)] text-[var(--color-ink-3)]'
@@ -366,7 +364,6 @@ export default function RegexTester() {
             icon={<Regex className="w-6 h-6" strokeWidth={2.1} />}
             title={s.title}
             subtitle={s.subtitle}
-            kicker={s.kicker}
             width="wide"
         >
             {/* ── pattern ── */}
@@ -375,10 +372,10 @@ export default function RegexTester() {
                 <div className="flex flex-col lg:flex-row lg:items-center gap-3">
                     <div
                         className={cn(
-                            'flex items-center flex-1 min-w-0 h-12 px-4 rounded-xl bg-white border font-mono text-[14px] transition-all duration-300',
+                            'flex items-center flex-1 min-w-0 h-12 px-4 rounded-xl bg-white border font-mono text-[14px] transition-colors duration-300',
                             isError
-                                ? 'border-[#d62828] ring-2 ring-[#d62828]/15'
-                                : 'border-[var(--color-line)] focus-within:border-[var(--color-accent)] focus-within:ring-2 focus-within:ring-[var(--color-accent)]/15'
+                                ? 'border-[var(--color-danger)] ring-2 ring-[var(--color-danger)]/15'
+                                : 'border-[var(--color-line)] focus-within:border-[var(--color-accent)]'
                         )}
                     >
                         <span className="text-[var(--color-ink-4)] select-none">/</span>
@@ -389,7 +386,7 @@ export default function RegexTester() {
                             aria-label={s.patternAria}
                             spellCheck={false}
                             autoComplete="off"
-                            className="flex-1 min-w-0 bg-transparent px-1.5 font-mono text-[14px] text-[var(--color-ink-2)] placeholder:text-[var(--color-ink-4)] focus:outline-none"
+                            className="flex-1 min-w-0 bg-transparent px-1.5 font-mono text-[14px] text-[var(--color-ink-2)] placeholder:text-[var(--color-ink-4)]"
                         />
                         <span className="text-[var(--color-ink-4)] select-none whitespace-nowrap">
                             /<span className="text-[var(--color-accent-deep)]">{flags}</span>
@@ -420,7 +417,7 @@ export default function RegexTester() {
                 </div>
 
                 {outcome.status === 'error' && (
-                    <div className="mt-3 flex items-start gap-2 text-[12.5px] font-mono text-[#d62828]">
+                    <div className="mt-3 flex items-start gap-2 text-[12.5px] font-mono text-[var(--color-danger)]">
                         <AlertCircle className="w-4 h-4 flex-shrink-0 mt-[1px]" strokeWidth={2.2} />
                         <span className="break-all">
                             {outcome.timedOut ? s.patternTimeout : `${s.invalidPattern} ${outcome.message}`}
@@ -429,7 +426,7 @@ export default function RegexTester() {
                 )}
 
                 <div className="mt-5 pt-5 border-t border-[var(--color-line)]">
-                    <span className="inline-flex items-center gap-2 mb-3 text-[12px] font-semibold tracking-[0.04em] uppercase text-[var(--color-ink-3)]">
+                    <span className="inline-flex items-center gap-2 mb-3 text-[12px] font-semibold text-[var(--color-ink-3)]">
                         <Wand2 className="w-3.5 h-3.5 text-[var(--color-accent-deep)]" strokeWidth={2.1} />
                         {s.quickLabel}
                     </span>
@@ -440,7 +437,7 @@ export default function RegexTester() {
                                 type="button"
                                 onClick={() => applyPreset(p)}
                                 title={`/${p.pattern}/${p.flags}`}
-                                className="px-3.5 py-2 rounded-full bg-white border border-[var(--color-line)] text-[12.5px] font-medium text-[var(--color-ink)] hover:border-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] transition-colors duration-200"
+                                className="px-3.5 py-2 rounded-lg bg-white border border-[var(--color-line)] text-[12.5px] font-medium text-[var(--color-ink)] hover:border-[var(--color-accent)] hover:bg-[var(--color-accent-soft)] transition-colors duration-200"
                             >
                                 {s.presets[p.key]}
                             </button>
@@ -454,13 +451,13 @@ export default function RegexTester() {
                 <div className="flex items-center justify-between gap-3 mb-2 flex-wrap">
                     <label
                         htmlFor="regex-test-string"
-                        className="text-[12px] font-semibold tracking-[0.04em] uppercase text-[var(--color-ink-2)]"
+                        className="text-[12px] font-semibold text-[var(--color-ink-2)]"
                     >
                         {s.testLabel}
                     </label>
                     <div className="flex items-center gap-2">
                         {matchCountBadge}
-                        <span className="text-[11.5px] text-[var(--color-ink-4)] font-mono">
+                        <span className="text-[12px] text-[var(--color-ink-4)] tabular-nums">
                             {testString.length.toLocaleString('en-US')} {s.chars}
                         </span>
                         <GhostButton tone="danger" onClick={clearAll} disabled={!pattern && !testString && !replacement}>
@@ -531,16 +528,16 @@ export default function RegexTester() {
                             <table className="w-full text-[12.5px] border-collapse">
                                 <thead className="sticky top-0 bg-[var(--color-surface-2)]">
                                     <tr className="text-left">
-                                        <th className="px-3 py-2.5 font-semibold text-[11px] uppercase tracking-[0.06em] text-[var(--color-ink-3)]">
+                                        <th className="px-3 py-2.5 font-semibold text-[12px] text-[var(--color-ink-3)]">
                                             {s.tableIndex}
                                         </th>
-                                        <th className="px-3 py-2.5 font-semibold text-[11px] uppercase tracking-[0.06em] text-[var(--color-ink-3)]">
+                                        <th className="px-3 py-2.5 font-semibold text-[12px] text-[var(--color-ink-3)]">
                                             {s.tablePos}
                                         </th>
-                                        <th className="px-3 py-2.5 font-semibold text-[11px] uppercase tracking-[0.06em] text-[var(--color-ink-3)]">
+                                        <th className="px-3 py-2.5 font-semibold text-[12px] text-[var(--color-ink-3)]">
                                             {s.tableMatch}
                                         </th>
-                                        <th className="px-3 py-2.5 font-semibold text-[11px] uppercase tracking-[0.06em] text-[var(--color-ink-3)]">
+                                        <th className="px-3 py-2.5 font-semibold text-[12px] text-[var(--color-ink-3)]">
                                             {s.tableGroups}
                                         </th>
                                     </tr>
@@ -567,7 +564,7 @@ export default function RegexTester() {
                                                         {m.groups.map((gr, gi) => (
                                                             <span
                                                                 key={gi}
-                                                                className="inline-flex items-baseline gap-1 font-mono text-[11.5px] bg-[var(--color-surface-2)] border border-[var(--color-line)] rounded-md px-1.5 py-0.5"
+                                                                className="inline-flex items-baseline gap-1 font-mono text-[12px] bg-[var(--color-surface-2)] border border-[var(--color-line)] rounded-md px-1.5 py-0.5"
                                                             >
                                                                 <span className="text-[var(--color-ink-4)]">{gr.label}</span>
                                                                 {gr.value === undefined ? (
@@ -613,7 +610,7 @@ export default function RegexTester() {
                     </div>
                     <div>
                         <div className="flex items-center justify-between mb-2 gap-3">
-                            <span className="text-[12px] font-semibold tracking-[0.04em] uppercase text-[var(--color-ink-2)]">
+                            <span className="text-[12px] font-semibold text-[var(--color-ink-2)]">
                                 {s.replaceOutputLabel}
                             </span>
                             <GhostButton onClick={copyReplaced} disabled={!canCopyReplaced}>

@@ -128,7 +128,7 @@ function ToggleChip({
             type="button"
             onClick={onClick}
             aria-pressed={active}
-            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full border text-[12.5px] font-semibold tracking-[-0.01em] transition-colors duration-300 ${
+            className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border text-[12.5px] font-semibold transition-colors duration-300 ${
                 active
                     ? 'bg-[var(--color-ink-2)] border-[var(--color-ink-2)] text-white'
                     : 'bg-white border-[var(--color-line-strong)] text-[var(--color-ink)] hover:border-[var(--color-ink-2)]'
@@ -224,7 +224,6 @@ export default function UuidGenerator() {
             icon={<Fingerprint className="w-6 h-6" strokeWidth={2.1} />}
             title={s.title}
             subtitle={s.subtitle}
-            kicker="UUID · RFC 9562"
             width="wide"
             actions={
                 <PrimaryButton onClick={regenerate}>
@@ -292,7 +291,7 @@ export default function UuidGenerator() {
                                         key={p}
                                         type="button"
                                         onClick={() => setCountBoth(p)}
-                                        className={`px-2.5 py-1 rounded-lg font-mono text-[11.5px] font-medium transition-colors duration-200 ${
+                                        className={`px-2.5 py-1 rounded-lg tabular-nums text-[12px] font-medium transition-colors duration-200 ${
                                             count === p
                                                 ? 'bg-[var(--color-accent-soft)] text-[var(--color-ink-2)]'
                                                 : 'text-[var(--color-ink-3)] hover:bg-[var(--color-surface-2)]'
@@ -336,14 +335,14 @@ export default function UuidGenerator() {
                 >
                     <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
                         <span className="inline-flex items-baseline gap-2">
-                            <span className="inline-flex items-center gap-2 text-[12.5px] font-semibold tracking-wide text-[var(--color-ink-2)]">
+                            <span className="inline-flex items-center gap-2 text-[12.5px] font-semibold text-[var(--color-ink-2)]">
                                 <Fingerprint className="w-3.5 h-3.5" />
                                 {s.outputLabel}
-                                <span className="font-mono text-[11.5px] font-medium text-[var(--color-ink-3)]">
+                                <span className="tabular-nums text-[12px] font-medium text-[var(--color-ink-3)]">
                                     × {formatted.length}
                                 </span>
                             </span>
-                            <span className="hidden sm:inline text-[11.5px] text-[var(--color-ink-4)]">
+                            <span className="hidden sm:inline text-[12px] text-[var(--color-ink-4)]">
                                 · {s.clickToCopy}
                             </span>
                         </span>
@@ -373,14 +372,14 @@ export default function UuidGenerator() {
                                         onClick={() => copyText(u, s.copiedOne)}
                                         className="group flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-[var(--color-surface-2)] active:bg-[var(--color-accent-soft)] transition-colors duration-200"
                                     >
-                                        <span className="w-8 flex-shrink-0 font-mono text-[11px] text-[var(--color-ink-4)] tabular-nums text-right">
+                                        <span className="w-8 flex-shrink-0 font-mono text-[12px] text-[var(--color-ink-4)] tabular-nums text-right">
                                             {i + 1}
                                         </span>
                                         <span className="flex-1 min-w-0 font-mono text-[13px] text-[var(--color-ink-2)] break-all">
                                             {u}
                                         </span>
                                         <Copy
-                                            className="w-3.5 h-3.5 flex-shrink-0 text-[var(--color-ink-4)] opacity-0 group-hover:opacity-100 group-hover:text-[var(--color-accent-deep)] transition-all duration-200"
+                                            className="w-3.5 h-3.5 flex-shrink-0 text-[var(--color-ink-4)] opacity-0 group-hover:opacity-100 group-hover:text-[var(--color-accent-deep)] transition-colors duration-200"
                                             strokeWidth={2}
                                         />
                                     </button>
@@ -389,7 +388,7 @@ export default function UuidGenerator() {
                         )}
                     </div>
 
-                    <p className="sm:hidden mt-2.5 text-[11.5px] text-[var(--color-ink-4)] text-center">
+                    <p className="sm:hidden mt-2.5 text-[12px] text-[var(--color-ink-4)] text-center">
                         {s.clickToCopy}
                     </p>
                 </motion.div>

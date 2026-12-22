@@ -107,7 +107,6 @@ export default function ThaiKeyboardPage() {
             icon={<Languages className="w-6 h-6" strokeWidth={2.1} />}
             title={tt.title}
             subtitle={tt.subtitle}
-            kicker="TH ⇄ EN"
             width="wide"
         >
             <ToolCard className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -140,20 +139,20 @@ export default function ThaiKeyboardPage() {
                     <div className="flex items-center justify-between mb-1.5">
                         <label
                             htmlFor="thai-keyboard-input"
-                            className="text-[12.5px] font-semibold tracking-wide text-[var(--color-wine-700)]"
+                            className="text-[12.5px] font-semibold text-[var(--color-ink)]"
                         >
                             {tt.inputLabel}
                         </label>
                         <div className="flex items-center gap-3">
                             {input.length > 0 && (
-                                <span className="text-[11px] text-[var(--color-smoke-600)]/70">
+                                <span className="text-[12px] text-[var(--color-ink-3)]/70">
                                     {input.length} {s.chars}
                                 </span>
                             )}
                             <button
                                 type="button"
                                 onClick={paste}
-                                className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--color-wine-700)] hover:text-[var(--color-wine-600)]"
+                                className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--color-ink)] hover:text-[var(--color-accent-deep)]"
                             >
                                 <ClipboardPaste className="w-3.5 h-3.5" />
                                 {s.paste}
@@ -161,7 +160,7 @@ export default function ThaiKeyboardPage() {
                             <button
                                 type="button"
                                 onClick={() => setInput('l;ylfu')}
-                                className="text-[12px] font-semibold text-[var(--color-wine-700)] hover:text-[var(--color-wine-600)] underline underline-offset-2 decoration-[var(--color-wine-100)]"
+                                className="text-[12px] font-semibold text-[var(--color-ink)] hover:text-[var(--color-accent-deep)] underline underline-offset-2 decoration-[var(--color-surface-3)]"
                             >
                                 {s.example}
                             </button>
@@ -179,7 +178,7 @@ export default function ThaiKeyboardPage() {
                         }}
                         autoFocus
                         placeholder={tt.inputPlaceholder}
-                        className="w-full h-72 p-4 rounded-2xl border-[1.5px] border-[var(--color-wine-100)] focus:outline-none focus:border-[var(--color-wine-600)] focus:ring-4 focus:ring-[var(--color-wine-100)] transition-all resize-none font-mono text-[14px] bg-white text-[var(--color-wine-800)] placeholder:text-[var(--color-smoke-600)]/60"
+                        className="w-full h-72 p-4 rounded-2xl border-[1.5px] border-[var(--color-line)] focus:border-[var(--color-accent)] transition-colors resize-none text-[14px] bg-white text-[var(--color-ink-2)] placeholder:text-[var(--color-ink-3)]/60"
                     />
                 </div>
                 <div>
@@ -187,12 +186,12 @@ export default function ThaiKeyboardPage() {
                         <div className="flex items-center gap-2.5">
                             <span
                                 id="thai-keyboard-output-label"
-                                className="text-[12.5px] font-semibold tracking-wide text-[var(--color-wine-700)]"
+                                className="text-[12.5px] font-semibold text-[var(--color-ink)]"
                             >
                                 {tt.outputLabel}
                             </span>
                             {mode === 'auto' && dir && (
-                                <span className="text-[11px] font-medium text-[var(--color-wine-600)] bg-[var(--color-wine-50)] border border-[var(--color-wine-100)] rounded-full px-2 py-0.5">
+                                <span className="text-[12px] font-medium text-[var(--color-ink-3)] bg-[var(--color-surface-2)] border border-[var(--color-line)] rounded-lg px-2 py-0.5">
                                     {s.detected}: {dir === 'en2th' ? 'EN → TH' : 'TH → EN'}
                                 </span>
                             )}
@@ -201,7 +200,7 @@ export default function ThaiKeyboardPage() {
                             type="button"
                             onClick={copy}
                             disabled={!output}
-                            className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--color-wine-700)] hover:text-[var(--color-wine-600)] disabled:opacity-50"
+                            className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[var(--color-ink)] hover:text-[var(--color-accent-deep)] disabled:opacity-50"
                         >
                             {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                             {tt.copy}
@@ -213,9 +212,9 @@ export default function ThaiKeyboardPage() {
                         role="region"
                         aria-labelledby="thai-keyboard-output-label"
                         aria-live="polite"
-                        className="w-full h-72 p-4 rounded-2xl border-[1.5px] border-[var(--color-wine-100)] bg-[var(--color-wine-50)] font-mono text-[14px] text-[var(--color-wine-800)] overflow-auto whitespace-pre-wrap"
+                        className="w-full h-72 p-4 rounded-2xl border-[1.5px] border-[var(--color-line)] bg-[var(--color-surface-2)] text-[14px] text-[var(--color-ink-2)] overflow-auto whitespace-pre-wrap"
                     >
-                        {output || <span className="text-[var(--color-smoke-600)]/60 italic">{tt.emptyHint}</span>}
+                        {output || <span className="text-[var(--color-ink-3)]/60 italic">{tt.emptyHint}</span>}
                     </motion.div>
                 </div>
             </div>

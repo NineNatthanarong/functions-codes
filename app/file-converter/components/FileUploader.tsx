@@ -68,16 +68,15 @@ export default function FileUploader({ onFilesSelected, accept }: FileUploaderPr
 
     return (
         <motion.div
-            whileHover={{ scale: 1.005 }}
             whileTap={{ scale: 0.995 }}
             role="button"
             tabIndex={0}
             aria-label={tt.uploadTitle}
             className={cn(
-                'relative group cursor-pointer rounded-3xl border-2 border-dashed p-12 text-center transition-all duration-300 bg-white focus-visible:ring-2 focus-visible:ring-[var(--color-wine-600)] outline-none',
+                'relative group cursor-pointer rounded-3xl border-2 border-dashed p-12 text-center transition-colors duration-300 bg-white outline-none',
                 isDragging
-                    ? 'border-[var(--color-wine-600)] bg-[var(--color-wine-50)]'
-                    : 'border-[var(--color-wine-200)] hover:border-[var(--color-wine-400)] hover:bg-[var(--color-wine-50)]/50'
+                    ? 'border-[var(--color-accent)] bg-[var(--color-surface-2)]'
+                    : 'border-[var(--color-line-strong)] hover:border-[var(--color-accent)] hover:bg-[var(--color-surface-2)]/50'
             )}
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
@@ -100,22 +99,20 @@ export default function FileUploader({ onFilesSelected, accept }: FileUploaderPr
             />
             <div className="flex flex-col items-center gap-5">
                 <motion.div
-                    animate={{ y: isDragging ? -3 : [0, -4, 0] }}
-                    transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
                     className={cn(
                         'p-5 rounded-2xl transition-colors duration-300',
                         isDragging
-                            ? 'bg-[var(--color-wine-700)] text-[var(--color-cream)]'
-                            : 'bg-[var(--color-wine-100)] text-[var(--color-wine-700)] group-hover:bg-[var(--color-wine-700)] group-hover:text-[var(--color-cream)]'
+                            ? 'bg-[var(--color-accent)] text-white'
+                            : 'bg-[var(--color-surface-3)] text-[var(--color-ink)] group-hover:bg-[var(--color-accent)] group-hover:text-white'
                     )}
                 >
                     <Upload className="w-8 h-8" strokeWidth={1.6} />
                 </motion.div>
                 <div>
-                    <p className="text-xl font-semibold text-[var(--color-wine-700)] mb-1.5">
+                    <p className="text-xl font-semibold text-[var(--color-ink)] mb-1.5">
                         {tt.uploadTitle}
                     </p>
-                    <p className="text-[var(--color-smoke-600)] text-[13.5px] flex items-center justify-center gap-2">
+                    <p className="text-[var(--color-ink-3)] text-[13.5px] flex items-center justify-center gap-2">
                         <FileType className="w-3.5 h-3.5" />
                         {tt.uploadHint}
                     </p>
